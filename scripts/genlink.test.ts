@@ -71,7 +71,7 @@ describe('run', () => {
 
   it('summarises the reservation when not quiet', () => {
     const out = run([...BASE, '--wifi', 'enjoysandiego'], {});
-    expect(out).toContain('Fri, Aug 14 – Mon, Aug 17 · 3 nights');
+    expect(out).toContain('Fri, Aug 14 to Mon, Aug 17 · 3 nights');
     expect(out).toContain('Friday, August 14, 2026 at 4:00 PM');
     expect(out).toContain('Monday, August 17, 2026 at 11:00 AM');
     expect(out).toContain('9329');

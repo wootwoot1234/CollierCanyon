@@ -137,10 +137,10 @@ export function nights(res: Reservation): number {
   return Math.round((b - a) / 86_400_000);
 }
 
-/** `Fri, Aug 14 – Mon, Aug 17 · 3 nights` */
+/** `Fri, Aug 14 to Mon, Aug 17 · 3 nights` */
 export function formatStay(res: Reservation): string {
   const n = nights(res);
-  const span = `${formatDate(res.checkIn)} – ${formatDate(res.checkOut)}`;
+  const span = `${formatDate(res.checkIn)} to ${formatDate(res.checkOut)}`;
   if (n <= 0) return span;
   return `${span} · ${n} ${n === 1 ? 'night' : 'nights'}`;
 }

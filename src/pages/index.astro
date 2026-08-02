@@ -14,7 +14,7 @@ import { formatHour } from '../lib/mode';
 ---
 
 <Base
-  title="Collier Canyon — guest guide"
+  title="Collier Canyon guest guide"
   description="Everything you need for your stay at 2526 Collier Ave in Normal Heights, San Diego."
 >
   <Header />
@@ -68,7 +68,7 @@ import { formatHour } from '../lib/mode';
 
           <div class="callout" style="margin-top: var(--space-6)">
             <p>
-              Message us any time. If it's after 10 PM and it's an emergency, call twice — the second
+              Message us any time. If it's after 10 PM and it's an emergency, call twice. The second
               call rings through.
             </p>
             {
@@ -87,7 +87,7 @@ import { formatHour } from '../lib/mode';
 
       <Accordion id="parking" title="Parking">
         <div class="prose">
-          <p>Street parking on Collier is free and unrestricted — no permit, no street sweeping.</p>
+          <p>Street parking on Collier is free and unrestricted. No permit, no street sweeping.</p>
           <p><strong>Please don't park in the driveway.</strong> That's where the bins live.</p>
           <p>
             Heads up: Hamilton St, one block over, does have street sweeping. Read the signs if you
@@ -142,7 +142,7 @@ import { formatHour } from '../lib/mode';
           <p>
             <strong>The thermostat goes to away mode on its own.</strong> Occupancy sensors notice
             when nobody's moved for a while and set it back to save energy. It's not broken and it
-            can't be overridden — it'll pick back up when you're home.
+            can't be overridden. It'll pick back up when you're home.
           </p>
 
           <div style="max-width: 20rem; margin-top: var(--space-5)">
@@ -170,20 +170,20 @@ import { formatHour } from '../lib/mode';
 
       <Accordion id="trash" title="Trash">
         <div class="prose">
-          <p>The bins are in the driveway. You don't need to take them to the curb — we handle that.</p>
+          <p>The bins are in the driveway. You don't need to take them to the curb. We handle that.</p>
 
           <ul class="bins">
             <li>
               <span class="swatch" style="background:#8b8f8c" aria-hidden="true"></span>
-              <span><strong>Grey</strong> — landfill trash</span>
+              <span><strong>Grey</strong> for landfill trash</span>
             </li>
             <li>
               <span class="swatch" style="background:#4a7f94" aria-hidden="true"></span>
-              <span><strong>Blue</strong> — recycling</span>
+              <span><strong>Blue</strong> for recycling</span>
             </li>
             <li>
               <span class="swatch" style="background:#6c8459" aria-hidden="true"></span>
-              <span><strong>Green</strong> — food scraps and yard waste</span>
+              <span><strong>Green</strong> for food scraps and yard waste</span>
             </li>
           </ul>
 
@@ -267,7 +267,7 @@ import { formatHour } from '../lib/mode';
             {
               site.emergency.map((item) => (
                 <li>
-                  <strong>{item.label}</strong> —{' '}
+                  <strong>{item.label}</strong>{': '}
                   {item.location ?? <span class="muted">location to be added</span>}
                 </li>
               ))
@@ -285,8 +285,8 @@ import { formatHour } from '../lib/mode';
         {placesInSection('eat').map((place) => <PlaceCard place={place} />)}
       </div>
       <p class="muted small" style="margin-top: var(--space-5); max-width: var(--measure)">
-        Coffee, bakeries and groceries are still to come — Adams Ave has several within walking
-        distance and we want to name the ones we actually send people to rather than list everything.
+        Coffee, bakeries and groceries are still to come. Adams Ave has several within walking
+        distance, and we want to name the ones we actually send people to rather than list everything.
       </p>
     </Section>
 
@@ -335,7 +335,8 @@ import { formatHour } from '../lib/mode';
         </p>
         <p>
           Rideshare is everywhere and it's how most guests get around. The MTS trolley is clean and
-          cheap and genuinely useful for downtown, Old Town and the border — less so for the beaches.
+          cheap and genuinely useful for downtown, Old Town and the border. It is less useful for the
+          beaches.
           Scooters and e-bikes are usually scattered along Adams Ave.
         </p>
         <p>
@@ -350,7 +351,7 @@ import { formatHour } from '../lib/mode';
         <p>
           <strong>June Gloom is real.</strong> From late May into early July, mornings come in grey
           and low and often don't burn off until early afternoon. It isn't rain and it isn't a bad
-          day — it's just how early summer works here.
+          day. It's just how early summer works here.
         </p>
         <p>
           <strong>The beach runs 10 to 15 degrees colder than this house.</strong> That gap holds
@@ -370,7 +371,7 @@ import { formatHour } from '../lib/mode';
     <Section id="come-back" eyebrow="Until next time" title="Come back" class="comeback">
       <div class="prose">
         <p>
-          Thanks for staying. If you're coming back to San Diego, book with us directly — it's
+          Thanks for staying. If you're coming back to San Diego, book with us directly. It's
           cheaper for you and better for us.
         </p>
 
@@ -407,9 +408,9 @@ import { formatHour } from '../lib/mode';
       <p>{site.name} · {site.address.full}</p>
       {
         site.stroLicense ? (
-          <p>City of San Diego STRO licence {site.stroLicense}</p>
+          <p>City of San Diego STRO license {site.stroLicense}</p>
         ) : (
-          <p>City of San Diego STRO licence number to be displayed here.</p>
+          <p>City of San Diego STRO license number to be displayed here.</p>
         )
       }
     </div>

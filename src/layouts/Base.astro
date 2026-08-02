@@ -52,7 +52,7 @@ const CSP = [
     <!--
       The reservation token rides in the URL, so no request may carry the URL
       anywhere. Without this, every OpenStreetMap tile request would send the
-      full address — door code and all — in a Referer header.
+      full address, door code and all, in a Referer header.
     -->
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content={CSP} />
@@ -77,7 +77,7 @@ const CSP = [
        * moment later.
        *
        * This is a LAYOUT HINT, not a decode. It checks the sentinel contract
-       * from the token format — base36, 27 decimal digits, leading "1" — and
+       * from the token format (base36, 27 decimal digits, leading "1") and
        * nothing else. src/lib/token.ts remains the only authority on whether a
        * token is valid; if the two ever disagree the worst case is a reflow,
        * never a wrong render.
@@ -105,7 +105,7 @@ const CSP = [
             document.documentElement.setAttribute('data-token', 'present');
           }
         } catch (e) {
-          /* no BigInt, malformed URL — leave it public */
+          /* no BigInt, or a malformed URL. Leave it public. */
         }
       })();
     </script>

@@ -1,13 +1,13 @@
 {
   "$comment": [
-    "Coordinates are committed, never geocoded at runtime — a guest on a page",
+    "Coordinates are committed, never geocoded at runtime. A guest on a page",
     "showing a door code should not be generating third-party requests, and",
     "Nominatim would rate-limit them anyway.",
     "",
     "source values:",
     "  spec      given directly in the build spec, section 5",
     "  geocoded  produced by scripts/geocode.ts and pasted in",
-    "  estimated close enough to place a pin, not surveyed — verify with",
+    "  estimated close enough to place a pin, not surveyed. Verify with",
     "            scripts/geocode.ts before treating as exact",
     "  pending   no coordinates yet; the place renders as a card with no pin",
     "",
@@ -22,7 +22,7 @@
     "lat": null,
     "lng": null,
     "source": "pending",
-    "note": "Geocode this and paste the result here — it is the map centre and the you-are-here pin. `npm run geocode -- \"2526 Collier Ave, San Diego, CA 92116\"`"
+    "note": "Geocode this and paste the result here. It is the map center and the you are here pin. `npm run geocode -- \"2526 Collier Ave, San Diego, CA 92116\"`"
   },
   "places": [
     {
@@ -36,12 +36,12 @@
       "source": "spec",
       "walkable": true,
       "driveMinutes": null,
-      "note": "Go Thursday through Sunday — that's when Rudolpho is cooking.",
+      "note": "Go Thursday through Sunday, when Rudolpho is cooking.",
       "url": null
     },
     {
       "id": "oscars-hillcrest",
-      "name": "Oscar's Mexican Seafood — Hillcrest",
+      "name": "Oscar's Mexican Seafood (Hillcrest)",
       "category": "food",
       "section": "eat",
       "address": "646 University Ave, San Diego, CA 92103",
@@ -55,7 +55,7 @@
     },
     {
       "id": "oscars-pb",
-      "name": "Oscar's Mexican Seafood — Pacific Beach",
+      "name": "Oscar's Mexican Seafood (Pacific Beach)",
       "category": "food",
       "section": "eat",
       "address": "746 Emerald St, San Diego, CA 92109",
@@ -69,7 +69,7 @@
     },
     {
       "id": "blue-water-india",
-      "name": "Blue Water Seafood — India St",
+      "name": "Blue Water Seafood (India St)",
       "category": "food",
       "section": "eat",
       "address": "3667 India St, San Diego, CA 92103",
@@ -83,7 +83,7 @@
     },
     {
       "id": "blue-water-ob",
-      "name": "Blue Water Seafood — Ocean Beach",
+      "name": "Blue Water Seafood (Ocean Beach)",
       "category": "food",
       "section": "eat",
       "address": "5083 Santa Monica Ave, San Diego, CA 92107",
@@ -121,7 +121,7 @@
       "source": "estimated",
       "walkable": false,
       "driveMinutes": 20,
-      "note": "Scruffy in the good way, and the most dog-friendly beach in the city — Dog Beach at the north end is off-leash. Free lot at the end of Newport, full by 10 on a warm day; side streets are easier.",
+      "note": "Scruffy in the good way, and the most dog friendly beach in the city. Dog Beach at the north end is off leash. Free lot at the end of Newport, full by 10 on a warm day; side streets are easier.",
       "url": null
     },
     {
@@ -135,7 +135,7 @@
       "source": "estimated",
       "walkable": false,
       "driveMinutes": 20,
-      "note": "The boardwalk, the roller coaster, the crowds. Parking is the worst of any beach here — the Belmont Park lot fills early and the rest is metered. Go early or go elsewhere.",
+      "note": "The boardwalk, the roller coaster, the crowds. Parking is the worst of any beach here. The Belmont Park lot fills early and the rest is metered. Go early or go elsewhere.",
       "url": null
     },
     {
@@ -163,7 +163,7 @@
       "source": "estimated",
       "walkable": false,
       "driveMinutes": 25,
-      "note": "Sea lions, snorkelling, and the best water clarity in the county. Tiny beach. Free two-hour street parking that everyone is hunting for — arrive before 9 or after 4.",
+      "note": "Sea lions, snorkeling, and the best water clarity in the county. Tiny beach. Free two hour street parking that everyone is hunting for, so arrive before 9 or after 4.",
       "url": null
     },
     {
@@ -177,7 +177,7 @@
       "source": "estimated",
       "walkable": false,
       "driveMinutes": 25,
-      "note": "Wide, flat, and the sand actually sparkles. Free street parking along Ocean Blvd, which is unusually civilised for a beach this good. The bridge drive is worth it on its own.",
+      "note": "Wide, flat, and the sand actually sparkles. Free street parking along Ocean Blvd, which is unusually civilized for a beach this good. The bridge drive is worth it on its own.",
       "url": null
     },
     {
@@ -191,7 +191,7 @@
       "source": "estimated",
       "walkable": false,
       "driveMinutes": 22,
-      "note": "Not a swimming beach — a clifftop walk, and the best sunset in San Diego. Free parking along Sunset Cliffs Blvd. Stay back from the edge; the sandstone gives way.",
+      "note": "Not a swimming beach. It is a clifftop walk, and the best sunset in San Diego. Free parking along Sunset Cliffs Blvd. Stay back from the edge; the sandstone gives way.",
       "url": null
     },
 
@@ -248,7 +248,7 @@
       "source": "estimated",
       "walkable": false,
       "driveMinutes": 25,
-      "note": "The view back over the harbour and the whole city. Tide pools at the bottom of the point — check the tide chart, they only work at low tide.",
+      "note": "The view back over the harbor and the whole city. There are tide pools at the bottom of the point, but check the tide chart first; they only work at low tide.",
       "url": "https://www.nps.gov/cabr/"
     },
     {
@@ -305,7 +305,7 @@
       "source": "pending",
       "walkable": true,
       "driveMinutes": null,
-      "note": "Dirt trails drop straight off the neighbourhood into the canyon. Quiet, shaded in the morning, and full of birds. Wear real shoes — it is loose underfoot, not a paved path.",
+      "note": "Dirt trails drop straight off the neighborhood into the canyon. Quiet, shaded in the morning, and full of birds. Wear real shoes, because it is loose underfoot rather than a paved path.",
       "url": null
     },
     {
@@ -333,7 +333,7 @@
       "source": "estimated",
       "walkable": false,
       "driveMinutes": 20,
-      "note": "The highest point in the city and the classic San Diego hike. Steep, exposed, about 90 minutes round trip. Go at sunrise — there is no shade and the lot fills.",
+      "note": "The highest point in the city and the classic San Diego hike. Steep, exposed, about 90 minutes round trip. Go at sunrise, because there is no shade and the lot fills.",
       "url": null
     },
     {

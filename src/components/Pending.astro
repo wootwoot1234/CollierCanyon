@@ -15,5 +15,5 @@ const { what } = Astro.props;
 ---
 
 <p class="muted small">
-  {what ? `${what} — ${PENDING_NOTE.charAt(0).toLowerCase()}${PENDING_NOTE.slice(1)}` : PENDING_NOTE}
+  {what ? `${what}: ${PENDING_NOTE.charAt(0).toLowerCase()}${PENDING_NOTE.slice(1)}` : PENDING_NOTE}
 </p>

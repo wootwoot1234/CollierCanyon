@@ -156,9 +156,9 @@ describe('display formatting', () => {
   });
 
   it('summarises the stay', () => {
-    expect(formatStay(RES)).toBe('Fri, Aug 14 – Mon, Aug 17 · 3 nights');
+    expect(formatStay(RES)).toBe('Fri, Aug 14 to Mon, Aug 17 · 3 nights');
     expect(formatStay({ ...RES, checkOut: '2026-08-15' })).toBe(
-      'Fri, Aug 14 – Sat, Aug 15 · 1 night',
+      'Fri, Aug 14 to Sat, Aug 15 · 1 night',
     );
   });
 });

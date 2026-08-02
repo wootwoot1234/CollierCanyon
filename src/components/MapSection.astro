@@ -30,7 +30,7 @@ const unpinned = places.length - mappedPlaces.length;
       {
         pinned > 0
           ? 'The map needs JavaScript. Every place below has a directions link that works without it.'
-          : 'No pins yet — add coordinates to src/data/places.json.'
+          : 'No pins yet. Add coordinates to src/data/places.json.'
       }
     </p>
   </div>
@@ -39,8 +39,8 @@ const unpinned = places.length - mappedPlaces.length;
 {
   unpinned > 0 && (
     <p class="section__note" style="margin-top: var(--space-3)">
-      {unpinned} place{unpinned === 1 ? ' is' : 's are'} listed below without a pin — day trips that
-      sit off the edge of this view, and anything still waiting on coordinates.
+      {unpinned} place{unpinned === 1 ? ' is' : 's are'} listed below without a pin. Those are day
+      trips that sit off the edge of this view, plus anything still waiting on coordinates.
     </p>
   )
 }
