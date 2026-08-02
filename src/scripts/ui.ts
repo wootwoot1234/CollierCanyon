@@ -12,12 +12,13 @@ if (nav) {
   let current: HTMLAnchorElement | null = null;
   let queued = false;
 
+  const header = document.querySelector<HTMLElement>('.header');
+
   const update = (): void => {
     queued = false;
-    const threshold =
-      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h') || '0') *
-        16 +
-      24;
+    // Measured, not derived from the custom property — the token is in rem and
+    // the root font size is not ours to assume.
+    const threshold = (header?.getBoundingClientRect().height ?? 52) + 28;
 
     // Sorted by real document position, so a nested target (Getting in, which
     // lives inside the manual) resolves correctly regardless of NAV order.

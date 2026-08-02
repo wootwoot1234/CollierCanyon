@@ -364,9 +364,11 @@ a:hover {
    Sections and cards
    ================================================================== */
 
+/* No scroll-margin here: `scroll-padding-top` on <html> already offsets
+   anchor targets past the sticky header. Setting both makes them add up,
+   which lands every section a full header lower than intended. */
 .section {
   padding-block: var(--space-7);
-  scroll-margin-top: calc(var(--header-h) + var(--space-4));
 }
 
 .section + .section {
