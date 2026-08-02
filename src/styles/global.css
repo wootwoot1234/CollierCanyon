@@ -29,7 +29,13 @@
   --on-dark: #f7f5f2;
   --on-dark-muted: #a8a49d;
 
-  /* Map pins keep their categorical hues; muted to sit on this page. */
+  /* Map pins keep their categorical hues; muted to sit on this page.
+     The two sizes are read back by src/scripts/map.ts to build Leaflet's
+     iconSize and iconAnchor — keeping one source of truth is what stops
+     the dot drifting off its own coordinate. */
+  --pin-size: 14px;
+  --pin-size-home: 22px;
+
   --pin-home: #191817;
   --pin-food: #a8563c;
   --pin-supply: #8a6e4b;

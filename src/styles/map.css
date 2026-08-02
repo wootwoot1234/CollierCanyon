@@ -89,8 +89,12 @@
 /* --- pins -------------------------------------------------------- */
 
 .pin {
-  width: 14px;
-  height: 14px;
+  /* Must be block: this is a <span>, and width/height are ignored on an
+     inline box — which collapsed every pin to a 4px sliver of its own
+     border. .pin--home escaped it only by setting display: grid. */
+  display: block;
+  width: var(--pin-size);
+  height: var(--pin-size);
   border-radius: 999px;
   background: var(--pin, var(--muted));
   border: 2px solid var(--surface);
@@ -99,8 +103,8 @@
 }
 
 .pin--home {
-  width: 22px;
-  height: 22px;
+  width: var(--pin-size-home);
+  height: var(--pin-size-home);
   border-radius: 999px;
   display: grid;
   place-items: center;

@@ -32,8 +32,27 @@ let pins: Pin[] = [];
 let building: Promise<void> | null = null;
 const disabled = new Set<Category>();
 
-function pinIcon(lib: typeof LeafletNS, category: Category, isHome: boolean): LeafletNS.DivIcon {
-  const html = isHome
+/**
+ * Pin sizes come from CSS custom properties rather than being repeated here.
+ * Leaflet needs them as numbers to centre the icon on its coordinate, and a
+ * hardcoded copy silently drifts the moment the stylesheet changes — which is
+ * exactly what happened when the pins were restyled smaller.
+ */
+function cssPx(name: string, fallback: number): number {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name);
+  const value = Number.parseFloat(raw);
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
+function pinIcon(
+  lib: typeof LeafletNS,
+  category: Category,
+  isHome: boolean,
+  name: string,
+): LeafletNS.DivIcon {
+  const size = isHome ? cssPx('--pin-size-home', 22) : cssPx('--pin-size', 14);
+
+  const dot = isHome
     ? `<span class="pin pin--home" style="background: var(--pin-home)">
          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -42,13 +61,16 @@ function pinIcon(lib: typeof LeafletNS, category: Category, isHome: boolean): Le
        </span>`
     : `<span class="pin" style="--pin: var(--pin-${category})"></span>`;
 
-  const size = isHome ? 24 : 18;
+  // The name lives inside the icon markup rather than being set on the marker
+  // element afterwards: Leaflet rebuilds that element whenever the marker is
+  // removed and re-added by the category filters, which drops any attribute
+  // set from outside.
   return lib.divIcon({
     className: '',
-    html,
+    html: `${dot}<span class="visually-hidden">${esc(name)}</span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
-    popupAnchor: [0, -(size / 2) - 2],
+    popupAnchor: [0, -(size / 2) - 4],
   });
 }
 
@@ -128,14 +150,13 @@ function build(lib: typeof LeafletNS, el: HTMLElement): void {
   pins = entries.map(({ place, isHome }) => {
     const marker = lib
       .marker([place.lat as number, place.lng as number], {
-        icon: pinIcon(lib, place.category, isHome),
+        icon: pinIcon(lib, place.category, isHome, place.name),
         title: place.name,
         riseOnHover: true,
       })
       .bindPopup(popupHtml(place, isHome), { closeButton: true, maxWidth: 280 })
       .addTo(map as LeafletNS.Map);
 
-    marker.getElement()?.setAttribute('aria-label', place.name);
     return { place, marker, category: place.category };
   });
 
