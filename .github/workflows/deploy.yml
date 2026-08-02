@@ -53,6 +53,22 @@ jobs:
           test "$(cat dist/CNAME)" = "guide.colliercanyon.com"
           echo "noindex, robots.txt and CNAME all present"
 
+      - name: Verify assets are mount-point independent
+        run: |
+          set -euo pipefail
+          # Root-absolute asset URLs 404 when Pages serves the site from
+          # /<repo>/ instead of a custom domain root. scripts/relativize.mjs
+          # rewrites them; this makes sure it actually ran.
+          if grep -oE '\b(href|src)="/[^/"]' dist/index.html; then
+            echo "::error::absolute asset paths in dist/index.html — relativize did not run"
+            exit 1
+          fi
+          if grep -ohE "url\(['\"]?/[^/)'\"]" dist/_astro/*.css; then
+            echo "::error::absolute url() in built CSS — relativize did not run"
+            exit 1
+          fi
+          echo "all asset references are relative"
+
       - name: Verify no secrets were baked into the build
         run: |
           set -euo pipefail

@@ -166,7 +166,18 @@ scripts/
   geocode.ts          one-off Nominatim lookup, for filling in places.json
   fetch-fonts.ts      downloads + subsets the woff2 files and regenerates fonts.css
   qa-modes.mjs        four-mode visual and behavioural QA
+  relativize.mjs      post-build: makes asset URLs document-relative
 ```
+
+### Why asset paths are relative
+
+Astro emits root-absolute asset URLs (`/_astro/…`, `/fonts/…`). Those are right for
+`guide.colliercanyon.com`, which serves from a domain root — but they all 404 when the same artifact
+is served from a subpath, which is what GitHub Pages does before a custom domain is verified
+(`<user>.github.io/CollierCanyon/`). `scripts/relativize.mjs` runs as part of `npm run build` and
+rewrites them to `./…` (and `../…` inside `_astro/*.css`), so one build works at either mount point
+with no base-path config to remember. Astro's own `base: './'` does not help — it normalises to
+`/./`, which is still absolute. CI asserts no absolute asset URLs survive.
 
 ### Adding a place
 
