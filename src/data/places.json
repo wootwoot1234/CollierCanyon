@@ -78,7 +78,7 @@
       "source": "spec",
       "walkable": false,
       "driveMinutes": 12,
-      "note": "The original. Pick your fish at the counter and they grill it.",
+      "note": "The original. Pick your fish at the counter and they grill it. We always get the blackened salmon.",
       "url": null
     },
     {
@@ -92,7 +92,7 @@
       "source": "spec",
       "walkable": false,
       "driveMinutes": 20,
-      "note": "Pairs well with a day at Ocean Beach.",
+      "note": "Get the blackened salmon. Pairs well with a day at Ocean Beach.",
       "url": null
     },
     {
@@ -106,7 +106,49 @@
       "source": "spec",
       "walkable": false,
       "driveMinutes": 15,
-      "note": "The most authentic Vietnamese we've found. Everything's good, but order the bánh xèo.",
+      "note": "The most authentic Vietnamese we've found. Everything's good, but order the Bánh Xèo.",
+      "url": "https://phoduyenmai2.kwickmenu.com/"
+    },
+    {
+      "id": "tnt-pizza",
+      "name": "TNT Pizza",
+      "category": "food",
+      "section": "eat",
+      "address": "TNT Pizza, San Diego, CA",
+      "lat": null,
+      "lng": null,
+      "source": "pending",
+      "walkable": false,
+      "driveMinutes": null,
+      "note": "The Detroit, New York and tavern style are all so good. Eat it there while it is hot. It is so much better than getting it delivered. Both locations are worth the trip.",
+      "url": null
+    },
+    {
+      "id": "rockys-crown-pub",
+      "name": "Rocky's Crown Pub",
+      "category": "food",
+      "section": "eat",
+      "address": "3786 Ingraham St, San Diego, CA 92109",
+      "lat": null,
+      "lng": null,
+      "source": "pending",
+      "walkable": false,
+      "driveMinutes": 18,
+      "note": "Our pick for a burger. Crown Point, cash friendly, no frills, and that is the whole point.",
+      "url": null
+    },
+    {
+      "id": "pomas",
+      "name": "Poma's Italian Deli",
+      "category": "food",
+      "section": "eat",
+      "address": "1846 Bacon St, San Diego, CA 92107",
+      "lat": null,
+      "lng": null,
+      "source": "pending",
+      "walkable": false,
+      "driveMinutes": 20,
+      "note": "Ocean Beach. Get the meatball sandwich.",
       "url": null
     },
 
@@ -347,8 +389,22 @@
       "source": "estimated",
       "walkable": false,
       "driveMinutes": 30,
-      "note": "Clifftop trails that end on the beach. Paid lot at the bottom, or park on the road and walk up. Come at low tide and you can walk back along the sand.",
+      "note": "Our favorite. Clifftop trails that drop down onto the beach. Check the tide before you go: when it is high, walking back along the sand is hard.",
       "url": "https://torreypine.org/"
+    },
+    {
+      "id": "annies-canyon",
+      "name": "Annie's Canyon",
+      "category": "outdoor",
+      "section": "outdoors",
+      "address": "Annie's Canyon Trail, Solana Beach, CA 92075",
+      "lat": null,
+      "lng": null,
+      "source": "pending",
+      "walkable": false,
+      "driveMinutes": 30,
+      "note": "A narrow slot canyon you squeeze up through, and short enough that nobody complains. Park on the beach side.",
+      "url": null
     },
 
     {
@@ -406,6 +462,20 @@
       "driveMinutes": 15,
       "note": "Downtown, and closer to an art installation you're allowed to climb on than a museum. Best for under-tens. Bring a change of clothes for the paint studio.",
       "url": "https://thinkplaycreate.org/"
+    },
+    {
+      "id": "kura-sushi",
+      "name": "Kura Revolving Sushi Bar",
+      "category": "kids",
+      "section": "with-kids",
+      "address": "Kura Revolving Sushi Bar, San Diego, CA",
+      "lat": null,
+      "lng": null,
+      "source": "pending",
+      "walkable": false,
+      "driveMinutes": null,
+      "note": "The sushi is just okay. The experience is the point, and it is our kids' favorite thing to do here. Either location works. Get on the wait list online before you leave, because it can run over an hour.",
+      "url": null
     },
 
     {
