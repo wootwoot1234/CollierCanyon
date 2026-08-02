@@ -1,0 +1,17 @@
+---
+/**
+ * Photo placeholder from the section 9 shot list. Holds a 4:3 box now so a
+ * real photograph drops in later without moving anything.
+ */
+interface Props {
+  caption: string;
+  src?: string;
+  alt?: string;
+}
+
+const { caption, src, alt } = Astro.props;
+---
+
+<figure class="shot" role="img" aria-label={src ? alt : `Photo to come: ${caption}`}>
+  {src ? <img src={src} alt={alt ?? caption} loading="lazy" decoding="async" /> : <span>{caption}</span>}
+</figure>

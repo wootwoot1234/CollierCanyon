@@ -1,0 +1,4 @@
+# This is a private guest guidebook, not a marketing page. The root domain
+# colliercanyon.com is what should rank; this subdomain must not.
+User-agent: *
+Disallow: /

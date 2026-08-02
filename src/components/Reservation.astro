@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+/**
+ * The signature element.
+ *
+ * Server-rendered in every mode; the client island only sets `data-mode` and
+ * fills in values. That is what keeps the height stable — the tall layout is
+ * already in the box before any JavaScript runs.
+ */
+---
+
+{/* The slot reserves the footprint; the card sizes itself inside it. */}
+<div class="res-slot">
+  <section class="res" data-mode="pending" data-reservation aria-label="Your reservation">
+    {/*
+      The skeleton carries representative text rather than empty nodes. The
+      panel is `visibility: hidden` until a mode resolves, so none of this is
+      ever seen or announced — it exists purely so the box is already the
+      right height when the real values arrive.
+    */}
+    <div class="res__head">
+      <span class="res__label">Your stay</span>
+      <span class="res__stay" data-res-stay>Fri, Aug 14 – Mon, Aug 17 · 3 nights</span>
+    </div>
+    <p class="res__times" data-res-times>Check in from 4:00 PM · Checkout by 11:00 AM</p>
+
+    <div class="keypad" data-keypad>
+      <span class="keypad__label" id="door-code-label">Door code</span>
+
+      {/* Four keycaps mirroring the physical keypad on the front door. */}
+      <button
+        class="keypad__tiles"
+        type="button"
+        data-copy-code
+        aria-labelledby="door-code-label"
+        aria-describedby="keypad-hint"
+      >
+        <span class="keycap" data-digit="0" aria-hidden="true">•</span>
+        <span class="keycap" data-digit="1" aria-hidden="true">•</span>
+        <span class="keycap" data-digit="2" aria-hidden="true">•</span>
+        <span class="keycap" data-digit="3" aria-hidden="true">•</span>
+        <span class="visually-hidden" data-code-readout></span>
+      </button>
+
+      <span class="keypad__hint" id="keypad-hint">
+        <span class="keypad__hint--upcoming" data-activation></span>
+        <span class="keypad__hint--pending" data-activation-pending></span>
+        <span>Tap to copy. </span>
+        <span class="keypad__flash" aria-hidden="true">Copied</span>
+      </span>
+    </div>
+
+    <div class="res__wifi">
+      <span class="res__wifi-label">
+        WiFi — look for the network named <b>{site.wifiSsid}</b>
+      </span>
+      <button class="copy" type="button" data-copy-wifi aria-label="Copy the WiFi password">
+        <Icon name="copy" class="copy__icon" />
+        <span data-res-wifi>••••••••</span>
+        <span class="copy__flash" aria-hidden="true">Copied</span>
+      </button>
+    </div>
+
+    <p class="res__past">This stay has ended.</p>
+  </section>
+</div>

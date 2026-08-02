@@ -1,0 +1,447 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Section from '../components/Section.astro';
+import Accordion from '../components/Accordion.astro';
+import Reservation from '../components/Reservation.astro';
+import PlaceCard from '../components/PlaceCard.astro';
+import MapSection from '../components/MapSection.astro';
+import Pending from '../components/Pending.astro';
+import Shot from '../components/Shot.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { placesInSection } from '../lib/places';
+import { formatHour } from '../lib/mode';
+---
+
+<Base
+  title="Collier Canyon — guest guide"
+  description="Everything you need for your stay at 2526 Collier Ave in Normal Heights, San Diego."
+>
+  <Header />
+
+  <main id="main">
+    <!-- ============================================================
+         Hero + reservation panel
+         ============================================================ -->
+    <div class="hero wrap" id="top">
+      <h1 class="hero__title">{site.name}</h1>
+      <p class="hero__tagline">{site.tagline}</p>
+      <Reservation />
+    </div>
+
+    <!-- ============================================================
+         House manual
+         ============================================================ -->
+    <Section id="manual" title="House manual" note="Tap a heading to open it.">
+      <Accordion id="getting-in" title="Getting in" open>
+        <div class="prose">
+          <p>
+            <button
+              class="copy"
+              type="button"
+              data-copy={site.address.full}
+              data-copy-label="Address"
+            >
+              <Icon name="copy" class="copy__icon" />
+              <span>{site.address.full}</span>
+              <span class="copy__flash" aria-hidden="true">Copied</span>
+            </button>
+          </p>
+
+          <p>
+            Facing the house from the street, the steps up to the apartment are on the right side of
+            the building.
+          </p>
+
+          <p>
+            There's a keypad on the front door. Enter your code to unlock. Enter it again to lock
+            when you leave.
+          </p>
+
+          <p>Your code doesn't work before your check-in time.</p>
+
+          <div class="grid grid--3" style="margin-top: var(--space-5)">
+            <Shot caption="The house from the street, showing which side the stairs are on" />
+            <Shot caption="The staircase up to the apartment" />
+            <Shot caption="The keypad, close up" />
+          </div>
+
+          <div class="callout" style="margin-top: var(--space-5)">
+            <Icon name="info" class="callout__icon" />
+            <div>
+              <p>
+                Message us any time. If it's after 10 PM and it's an emergency, call twice — the
+                second call rings through.
+              </p>
+              {
+                site.phone ? (
+                  <p>
+                    <a class="mono" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>
+                      {site.phone}
+                    </a>
+                    {site.messagingChannel && <span class="muted"> · {site.messagingChannel}</span>}
+                  </p>
+                ) : (
+                  <p class="muted small">Phone number and messaging channel to be added here.</p>
+                )
+              }
+            </div>
+          </div>
+        </div>
+      </Accordion>
+
+      <Accordion id="parking" title="Parking">
+        <div class="prose">
+          <p>
+            Street parking on Collier is free and unrestricted — no permit, no street sweeping.
+          </p>
+          <p><strong>Please don't park in the driveway.</strong> That's where the bins live.</p>
+          <p>
+            Heads up: Hamilton St, one block over, does have street sweeping. Read the signs if you
+            end up parking there.
+          </p>
+        </div>
+      </Accordion>
+
+      <Accordion id="wifi" title="WiFi">
+        <div class="prose">
+          <div class="callout">
+            <Icon name="wifi" class="callout__icon" />
+            <p>
+              Look for the network named <strong>{site.wifiSsid}</strong>. It doesn't match the name
+              of the house.
+            </p>
+          </div>
+
+          <div data-secret data-wifi-block>
+            <p class="muted small" style="margin-bottom: var(--space-2)">Password</p>
+            <button class="copy" type="button" data-copy-wifi aria-label="Copy the WiFi password">
+              <Icon name="copy" class="copy__icon" />
+              <span data-res-wifi>••••••••</span>
+              <span class="copy__flash" aria-hidden="true">Copied</span>
+            </button>
+          </div>
+
+          <p class="muted small" data-no-secret>
+            The WiFi password is only shown during your stay.
+          </p>
+        </div>
+      </Accordion>
+
+      <Accordion id="comfort" title="Staying comfortable">
+        <div class="prose">
+          <div class="callout">
+            <Icon name="info" class="callout__icon" />
+            <p>
+              <strong>Close the windows before you turn on the AC or heat.</strong> It won't work
+              with them open.
+            </p>
+          </div>
+
+          <p>
+            San Diego runs cool at night and in the morning even when afternoons are warm, and we're
+            on the canyon so there's usually an ocean breeze. The apartment stays comfortable if you
+            work with it:
+          </p>
+
+          <ul>
+            <li>Windows <strong>open</strong> in the morning and evening</li>
+            <li>Windows <strong>open</strong> during the day when you're out, so it doesn't bake</li>
+            <li>Windows <strong>closed</strong> if you want the AC on</li>
+          </ul>
+
+          <p>
+            <strong>The thermostat goes to away mode on its own.</strong> Occupancy sensors notice when
+            nobody's moved for a while and set it back to save energy. It's not broken and it can't be
+            overridden — it'll pick back up when you're home.
+          </p>
+
+          <div style="max-width: 22rem; margin-top: var(--space-4)">
+            <Shot caption="The thermostat" />
+          </div>
+        </div>
+      </Accordion>
+
+      <Accordion id="hot-water" title="Hot water">
+        <div class="prose">
+          <p>
+            There's a button in the shower room with a sign next to it. Press it, wait about two
+            minutes, then start the shower.
+          </p>
+          <p>
+            It runs a recirculation pump that pulls hot water up to the bathroom. Skipping it means
+            standing there while the line clears.
+          </p>
+
+          <div style="max-width: 22rem; margin-top: var(--space-4)">
+            <Shot caption="The hot water button and its sign" />
+          </div>
+        </div>
+      </Accordion>
+
+      <Accordion id="trash" title="Trash">
+        <div class="prose">
+          <p>
+            The bins are in the driveway. You don't need to take them to the curb — we handle that.
+          </p>
+
+          <ul class="bins">
+            <li>
+              <span class="swatch" style="background:#8b8f8c" aria-hidden="true"></span>
+              <span><strong>Grey</strong> — landfill trash</span>
+            </li>
+            <li>
+              <span class="swatch" style="background:#3e6ea8" aria-hidden="true"></span>
+              <span><strong>Blue</strong> — recycling</span>
+            </li>
+            <li>
+              <span class="swatch" style="background:#5f8a4a" aria-hidden="true"></span>
+              <span><strong>Green</strong> — food scraps and yard waste</span>
+            </li>
+          </ul>
+
+          <div style="max-width: 22rem; margin-top: var(--space-4)">
+            <Shot caption="The driveway with all three bins" />
+          </div>
+        </div>
+      </Accordion>
+
+      <Accordion id="rules" title="House rules">
+        <div class="prose">
+          <p>No smoking. No parties. No pets.</p>
+          {
+            site.quietHours ? (
+              <p>Quiet hours are {site.quietHours}.</p>
+            ) : (
+              <Pending what="Quiet hours" />
+            )
+          }
+        </div>
+      </Accordion>
+
+      <Accordion id="appliances" title="Appliances">
+        <div class="prose">
+          {
+            site.appliances.map((appliance) => (
+              <details class="acc" id={`appliance-${appliance.id}`}>
+                <summary class="acc__summary" style="font-size: var(--step-0)">
+                  {appliance.name}
+                  <Icon name="chevron" class="acc__chevron" />
+                </summary>
+                <div class="acc__body">
+                  {appliance.body ? (
+                    <div class="prose">
+                      {appliance.body.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    <Pending />
+                  )}
+                </div>
+              </details>
+            ))
+          }
+
+          <div style="max-width: 22rem; margin-top: var(--space-5)">
+            <Shot caption="The washer and dryer" />
+          </div>
+        </div>
+      </Accordion>
+
+      <Accordion id="the-apartment" title="The apartment">
+        <div class="prose">
+          <p class="muted">Photographs to come.</p>
+          <div class="grid grid--3">
+            <Shot caption="Living room" />
+            <Shot caption="Bedroom one" />
+            <Shot caption="Bedroom two" />
+          </div>
+        </div>
+      </Accordion>
+
+      <Accordion id="checkout" title="Checkout">
+        <div class="prose">
+          <p>Checkout is at {formatHour(site.checkoutHour)}.</p>
+          <p>Enter your code on the keypad again to lock the door behind you.</p>
+          {
+            site.checkoutInstructions.length > 0 ? (
+              <ul>
+                {site.checkoutInstructions.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            ) : (
+              <Pending what="The rest of the checkout list" />
+            )
+          }
+        </div>
+      </Accordion>
+
+      <Accordion id="emergency" title="Emergency">
+        <div class="prose">
+          <p>For a real emergency, call 911 first. Then message us.</p>
+          <ul>
+            {
+              site.emergency.map((item) => (
+                <li>
+                  <strong>{item.label}</strong> —{' '}
+                  {item.location ?? <span class="muted">location to be added</span>}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </Accordion>
+    </Section>
+
+    <!-- ============================================================
+         Recommendations
+         ============================================================ -->
+    <Section id="eat" title="Eat and drink" note="Places we actually go.">
+      <div class="grid">
+        {placesInSection('eat').map((place) => <PlaceCard place={place} />)}
+      </div>
+      <div class="card" style="margin-top: var(--space-4)">
+        <p class="muted small">
+          Coffee, bakeries and groceries are still to come — Adams Ave has several within walking
+          distance and we want to name the ones we actually send people to rather than list
+          everything.
+        </p>
+      </div>
+    </Section>
+
+    <Section id="map" title="Map" note="Tap a pin for details, or filter with the chips.">
+      <MapSection />
+    </Section>
+
+    <Section id="beaches" title="Beaches" note="Parking is the whole game. Plan for it.">
+      <div class="grid">
+        {placesInSection('beaches').map((place) => <PlaceCard place={place} />)}
+      </div>
+    </Section>
+
+    <Section id="things-to-do" title="Things to do">
+      <div class="grid">
+        {placesInSection('things-to-do').map((place) => <PlaceCard place={place} />)}
+      </div>
+    </Section>
+
+    <Section id="outdoors" title="Outdoors">
+      <div class="grid">
+        {placesInSection('outdoors').map((place) => <PlaceCard place={place} />)}
+      </div>
+    </Section>
+
+    <Section id="with-kids" title="With kids">
+      <div class="grid">
+        {placesInSection('with-kids').map((place) => <PlaceCard place={place} />)}
+      </div>
+    </Section>
+
+    <Section id="day-trips" title="Day trips" note="All of these want a car and most of a day.">
+      <div class="grid">
+        {placesInSection('day-trips').map((place) => <PlaceCard place={place} />)}
+      </div>
+    </Section>
+
+    <!-- ============================================================
+         Practical
+         ============================================================ -->
+    <Section id="getting-around" title="Getting around">
+      <div class="prose">
+        <p>
+          The airport is about fifteen minutes away, which is the shortest airport run of any big
+          city in the country.
+        </p>
+        <p>
+          Rideshare is everywhere and it's how most guests get around. The MTS trolley is clean and
+          cheap and genuinely useful for downtown, Old Town and the border — less so for the
+          beaches. Scooters and e-bikes are usually scattered along Adams Ave.
+        </p>
+        <p>
+          You don't need a car to stay here. You do need one for Julian, Temecula, the Safari Park,
+          and most of the beaches on a schedule.
+        </p>
+      </div>
+    </Section>
+
+    <Section id="weather" title="Weather">
+      <div class="prose">
+        <p>
+          <strong>June Gloom is real.</strong> From late May into early July, mornings come in grey
+          and low and often don't burn off until early afternoon. It isn't rain and it isn't a bad
+          day — it's just how early summer works here.
+        </p>
+        <p>
+          <strong>The beach runs 10 to 15 degrees colder than this house.</strong> That gap holds
+          most of the year. Whatever you're wearing in Normal Heights, take a layer for the coast.
+          This catches people out constantly.
+        </p>
+        <p>
+          Nights and mornings are cool year round, even when the afternoon is warm. See
+          <a href="#comfort">staying comfortable</a> for how to work with it rather than against it.
+        </p>
+      </div>
+    </Section>
+
+    <!-- ============================================================
+         PAST mode only
+         ============================================================ -->
+    <Section id="come-back" title="Come back" class="comeback">
+      <div class="card prose">
+        <p>
+          Thanks for staying. If you're coming back to San Diego, book with us directly — it's
+          cheaper for you and better for us.
+        </p>
+
+        {
+          site.directBookingUrl ? (
+            <p>
+              <a class="btn" href={site.directBookingUrl} target="_blank" rel="noopener noreferrer">
+                Book direct
+                <Icon name="external" class="copy__icon" />
+              </a>
+            </p>
+          ) : (
+            <Pending what="The direct booking link" />
+          )
+        }
+
+        {
+          site.reviewUrl ? (
+            <p>
+              And if you have a minute, <a href={site.reviewUrl} target="_blank" rel="noopener noreferrer">
+                leave us a review{site.reviewPlatform ? ` on ${site.reviewPlatform}` : ''}</a>. It
+              makes a real difference.
+            </p>
+          ) : (
+            <Pending what="The review link" />
+          )
+        }
+      </div>
+    </Section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>{site.name} · <span class="mono">{site.address.full}</span></p>
+      {
+        site.stroLicense ? (
+          <p>
+            City of San Diego STRO licence <span class="mono">{site.stroLicense}</span>
+          </p>
+        ) : (
+          <p class="muted">City of San Diego STRO licence number to be displayed here.</p>
+        )
+      }
+    </div>
+  </footer>
+</Base>
+
+<script>
+  import '../scripts/reservation';
+  import '../scripts/ui';
+  import '../scripts/map';
+</script>

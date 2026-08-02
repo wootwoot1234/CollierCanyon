@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  open?: boolean;
+}
+
+const { id, title, open = false } = Astro.props;
+---
+
+{/* Native <details>, so the house manual works with JavaScript off. */}
+<details class="acc" id={id} open={open}>
+  <summary class="acc__summary">
+    {title}
+    <Icon name="chevron" class="acc__chevron" />
+  </summary>
+  <div class="acc__body">
+    <slot />
+  </div>
+</details>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Collier Canyon">
+  <rect width="32" height="32" rx="7" fill="#1B2420"/>
+  <!-- canyon walls dropping to a floor, in chaparral green -->
+  <path d="M4 9 L12 21 L20 21 L28 9 L28 27 L4 27 Z" fill="#6E8B5C"/>
+  <!-- marine layer across the top -->
+  <rect x="4" y="6" width="24" height="2.5" rx="1.25" fill="#E9EBE6" opacity=".9"/>
+</svg>

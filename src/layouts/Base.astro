@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import '../styles/reservation.css';
+import '../styles/map.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+/**
+ * Content-Security-Policy as a meta tag, because GitHub Pages cannot set
+ * headers. It will not stop a determined anything, but it does mean a
+ * third-party script can never be added to this page by accident — which is
+ * the actual promise being made to a guest looking at a door code.
+ *
+ * 'unsafe-inline' is required for the pre-paint token check below and for
+ * Astro's inlined critical CSS. External hosts are still shut out.
+ */
+const CSP = [
+  "default-src 'self'",
+  // Both forms: the non-sharded host the map uses, and the {s} variants in
+  // case the tile URL is ever changed back.
+  "img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org",
+  "style-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "form-action 'none'",
+  "base-uri 'none'",
+  "object-src 'none'",
+  // frame-ancestors is deliberately absent: browsers ignore it in a meta tag
+  // and log a console warning for it. Set it as a real response header in
+  // Cloudflare if framing protection is wanted. See README.
+].join('; ');
+---
+
+<!doctype html>
+<html lang="en" data-token="none" data-mode="pending">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Private guest guidebook. The root domain is what should rank. -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow" />
+
+    <!--
+      The reservation token rides in the URL, so no request may carry the URL
+      anywhere. Without this, every OpenStreetMap tile request would send the
+      full address — door code and all — in a Referer header.
+    -->
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content={CSP} />
+    <meta name="theme-color" content="#e9ebe6" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-var-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script is:inline>
+      /*
+       * Runs before the first frame, and decides one thing only: whether the
+       * reservation panel should occupy space. Getting that right up front is
+       * what stops the page below it jumping when the real decoder finishes a
+       * moment later.
+       *
+       * This is a LAYOUT HINT, not a decode. It checks the sentinel contract
+       * from the token format — base36, 27 decimal digits, leading "1" — and
+       * nothing else. src/lib/token.ts remains the only authority on whether a
+       * token is valid; if the two ever disagree the worst case is a reflow,
+       * never a wrong render.
+       *
+       * With JavaScript off this never runs, data-token stays "none", and the
+       * page renders as the public guidebook. That is the correct fallback.
+       */
+      (function () {
+        try {
+          var q = new URLSearchParams(window.location.search).get('q');
+          if (!q) return;
+          var payload = q.trim().split('.')[0].toLowerCase();
+          if (!/^[0-9a-z]+$/.test(payload)) return;
+          if (payload.length > 1 && payload.charAt(0) === '0') return;
+
+          var value = BigInt(0);
+          for (var i = 0; i < payload.length; i++) {
+            var digit = parseInt(payload.charAt(i), 36);
+            if (isNaN(digit)) return;
+            value = value * BigInt(36) + BigInt(digit);
+          }
+
+          var decimal = value.toString(10);
+          if (decimal.length === 27 && decimal.charAt(0) === '1') {
+            document.documentElement.setAttribute('data-token', 'present');
+          }
+        } catch (e) {
+          /* no BigInt, malformed URL — leave it public */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+    <p class="visually-hidden" role="status" data-live></p>
+  </body>
+</html>

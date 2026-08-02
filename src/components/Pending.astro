@@ -1,0 +1,19 @@
+---
+import { PENDING_NOTE } from '../data/site';
+
+/**
+ * Stands in for an open item from section 11 of the spec. Deliberately says
+ * something true and useful rather than showing an empty box — and never
+ * invents the answer, since several of these are the host's own knowledge or
+ * legally required text.
+ */
+interface Props {
+  what?: string;
+}
+
+const { what } = Astro.props;
+---
+
+<p class="muted small">
+  {what ? `${what} — ${PENDING_NOTE.charAt(0).toLowerCase()}${PENDING_NOTE.slice(1)}` : PENDING_NOTE}
+</p>

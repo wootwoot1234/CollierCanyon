@@ -1,0 +1,46 @@
+---
+import { activeCategories, home, mappedPlaces, places } from '../lib/places';
+
+const cats = activeCategories();
+const pinned = mappedPlaces.length + (home.lat !== null ? 1 : 0);
+const unpinned = places.length - mappedPlaces.length;
+---
+
+<div class="map-shell">
+  <div class="chips" role="group" aria-label="Filter the map by category">
+    {
+      cats.map((c) => (
+        <button
+          class="chip"
+          type="button"
+          aria-pressed="true"
+          data-chip={c.id}
+          style={`--chip-color: var(${c.token})`}
+        >
+          <span class="chip__dot" aria-hidden="true" />
+          {c.label}
+        </button>
+      ))
+    }
+  </div>
+
+  {/* Leaflet replaces the fallback once it initialises. */}
+  <div class="map" id="map-canvas" data-map data-pins={pinned}>
+    <p class="map__fallback">
+      {
+        pinned > 0
+          ? 'The map needs JavaScript. Every place below has a directions link that works without it.'
+          : 'No pins yet — add coordinates to src/data/places.json.'
+      }
+    </p>
+  </div>
+</div>
+
+{
+  unpinned > 0 && (
+    <p class="section__note" style="margin-top: var(--space-3)">
+      {unpinned} place{unpinned === 1 ? ' is' : 's are'} listed below without a pin — day trips that
+      sit off the edge of this view, and anything still waiting on coordinates.
+    </p>
+  )
+}

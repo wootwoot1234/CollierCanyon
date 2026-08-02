@@ -1,0 +1,13 @@
+---
+import { NAV } from '../data/sections';
+import { site } from '../data/site';
+---
+
+<header class="header">
+  <div class="header__inner">
+    <a class="header__mark" href="#top">{site.name}</a>
+    <nav class="jump" aria-label="Sections">
+      {NAV.map((item) => <a href={`#${item.id}`} data-jump={item.id}>{item.short ?? item.label}</a>)}
+    </nav>
+  </div>
+</header>
