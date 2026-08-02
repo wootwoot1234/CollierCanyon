@@ -1,59 +1,52 @@
 /* ==================================================================
    The reservation panel
 
-   The one place --signal is allowed. The door code renders as four
-   keycap tiles mirroring the physical keypad on the front door.
+   The only dark element on the page. In a palette this quiet, value
+   does the work that a signal colour used to — nothing else is
+   inverted, so the eye lands here first.
 
-   Height is reserved from first paint so nothing below it moves when
-   the token resolves. An inline script in <head> decides whether the
-   panel exists at all before the first frame; the module script then
-   fills it in.
+   The door code is set as four large numerals rather than keycaps.
+   Tap anywhere on them to copy.
+
+   Height is reserved from first paint so nothing below moves when the
+   token resolves. An inline script in <head> decides whether the panel
+   exists at all before the first frame; the module fills it in.
    ================================================================== */
 
-/* The slot holds the space; the card lives inside it. Every resolved
-   mode occupies the same footprint, so the page below never moves when
-   the token resolves — including the jump from the tall ACTIVE layout
-   to the one-line PAST one. */
 .res-slot {
-  min-height: 16.5rem;
-  margin-block: var(--space-5) var(--space-6);
+  min-height: 21rem;
+  margin-block: var(--space-7) 0;
+}
+
+@media (min-width: 40rem) {
+  .res-slot {
+    min-height: 17rem;
+  }
 }
 
 .res {
-  --panel-bg: color-mix(in srgb, var(--signal) 7%, var(--paper));
-  --panel-line: color-mix(in srgb, var(--signal) 26%, transparent);
-
   position: relative;
   height: 100%;
-  min-height: 16.5rem;
-  padding: var(--space-5);
-  border: 1px solid var(--panel-line);
+  min-height: inherit;
+  padding: clamp(1.5rem, 5vw, 2.75rem);
   border-radius: var(--radius-lg);
-  background: var(--panel-bg);
-  box-shadow: var(--shadow);
-  container-type: inline-size;
+  background: var(--ink);
+  color: var(--on-dark);
 }
 
-/* Reserved but not drawn until a mode is decided — visibility rather
-   than display, so the space is already held. */
+/* Reserved but not drawn until a mode resolves. */
 .res[data-mode='pending'] {
   visibility: hidden;
 }
 
-/* No token at all, or a token that failed to verify: the slot leaves the
-   layout entirely, so there is nothing to shift. The `data-token` case is
-   set by the inline head script before the first frame, which is what
-   makes the common no-token visit shift-free. */
-html[data-mode='public'] .res-slot,
-html[data-token='none'] .res-slot {
+.res[data-mode='public'],
+html[data-token='none'] .res-slot,
+html[data-mode='public'] .res-slot {
   display: none;
 }
 
-/* Anything gated on an active or upcoming stay — the WiFi password out
-   in the house manual, for instance.
-
-   Hidden by default rather than revealed by default, so the safe state
-   is the one that survives JavaScript never running. */
+/* Gated on an active or upcoming stay — hidden by default so the safe
+   state survives JavaScript never running. */
 [data-secret] {
   display: none;
 }
@@ -63,19 +56,17 @@ html[data-mode='active'] [data-secret] {
   display: revert;
 }
 
-/* The inverse: copy that only makes sense when no live token is present.
-   Visible by default for the same reason. */
 html[data-mode='upcoming'] [data-no-secret],
 html[data-mode='active'] [data-no-secret] {
   display: none;
 }
 
-/* --- reveal, the one moment of motion ---------------------------- */
+/* --- reveal, the one moment of motion --------------------------- */
 
 @keyframes res-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -86,174 +77,169 @@ html[data-mode='active'] [data-no-secret] {
 .res[data-mode='upcoming'],
 .res[data-mode='active'],
 .res[data-mode='past'] {
-  animation: res-in 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation: res-in 520ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
-/* --- header row -------------------------------------------------- */
-
-.res__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-3);
-}
+/* --- stay --------------------------------------------------------- */
 
 .res__label {
-  font-family: var(--font-display);
-  font-size: var(--step--1);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--signal-deep);
+  color: var(--on-dark-muted);
 }
 
 .res__stay {
-  font-size: var(--step-0);
-  color: var(--ink-70);
+  display: block;
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--on-dark);
 }
 
 .res__times {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   font-size: var(--step--1);
-  color: var(--ink-55);
+  color: var(--on-dark-muted);
 }
 
-/* --- keypad ------------------------------------------------------ */
+/* --- door code ---------------------------------------------------- */
 
 .keypad {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 }
 
 .keypad__label {
   display: block;
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--ink-70);
-  margin-bottom: var(--space-2);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+  margin-bottom: var(--space-3);
 }
 
 .keypad__tiles {
   display: flex;
-  gap: var(--space-2);
+  gap: clamp(0.75rem, 3vw, 1.35rem);
   padding: 0;
   border: 0;
   background: none;
   min-height: var(--tap);
   cursor: pointer;
+  color: inherit;
   -webkit-tap-highlight-color: transparent;
 }
 
 .keycap {
-  display: grid;
-  place-items: center;
-  width: 3.1rem;
-  height: 3.6rem;
-  border-radius: var(--radius);
-  background: var(--signal);
-  color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: var(--step-2);
-  font-weight: 500;
+  font-size: clamp(2.5rem, 11vw, 3.75rem);
+  font-weight: 200;
   line-height: 1;
-  box-shadow:
-    inset 0 -2px 0 color-mix(in srgb, var(--ink) 22%, transparent),
-    0 1px 2px color-mix(in srgb, var(--ink) 18%, transparent);
-  transition: transform 120ms ease, background-color 200ms ease;
-}
-
-@container (max-width: 340px) {
-  .keycap {
-    width: 2.7rem;
-    height: 3.2rem;
-  }
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-dark);
+  transition: opacity 200ms ease;
 }
 
 .keypad__tiles:hover .keycap {
-  background: var(--signal-deep);
+  opacity: 0.72;
 }
 
-.keypad__tiles:active .keycap {
-  transform: translateY(1px);
-}
-
-/* UPCOMING: dimmed tiles, activation time beneath. */
+/* UPCOMING: the code is there but not yet live. */
 .res[data-mode='upcoming'] .keycap {
-  background: color-mix(in srgb, var(--signal) 34%, var(--paper));
-  color: color-mix(in srgb, var(--paper) 82%, var(--signal-deep));
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--on-dark-muted);
+  opacity: 0.5;
 }
 
 .keypad__hint {
   display: block;
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   font-size: var(--step--1);
-  line-height: 1.5;
-  color: var(--ink-70);
-  /* Two lines held from the start: the activation sentence is only added
-     once the token decodes, and at 360px it wraps. Without this the
-     panel grows a line and pushes the page down. */
+  line-height: 1.55;
+  color: var(--on-dark-muted);
   min-height: 3em;
 }
 
 .keypad__flash {
-  font-weight: 600;
-  color: var(--sage-deep);
+  color: var(--on-dark);
   opacity: 0;
-  transition: opacity 160ms ease;
+  transition: opacity 200ms ease;
 }
 
 .keypad[data-copied='true'] .keypad__flash {
   opacity: 1;
 }
 
-/* --- wifi row ---------------------------------------------------- */
+/* --- wifi --------------------------------------------------------- */
 
 .res__wifi {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--panel-line);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--on-dark) 16%, transparent);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
 }
 
 .res__wifi-label {
   font-size: var(--step--1);
-  color: var(--ink-70);
+  color: var(--on-dark-muted);
 }
 
 .res__wifi-label b {
-  font-weight: 650;
-  color: var(--ink);
+  font-weight: 500;
+  color: var(--on-dark);
 }
 
-/* --- mode visibility --------------------------------------------- */
+/* The copy control inherits the page style; recolour it for the dark
+   block. */
+.res .copy {
+  color: var(--on-dark);
+}
+
+.res .copy__value {
+  border-bottom-color: color-mix(in srgb, var(--on-dark) 30%, transparent);
+}
+
+.res .copy:hover .copy__value {
+  border-bottom-color: var(--on-dark);
+}
+
+.res .copy__verb {
+  color: var(--on-dark-muted);
+}
+
+.res .copy[data-copied='true'] .copy__done {
+  color: var(--on-dark);
+}
+
+/* --- past --------------------------------------------------------- */
 
 .res__past {
   display: none;
   font-family: var(--font-display);
-  font-size: var(--step-0);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  color: var(--ink-55);
+  font-size: var(--step-1);
+  color: var(--muted);
 }
 
-/* PAST: the panel collapses to a single quiet line and every trace of
-   --signal goes with it. The keypad disappearing is the transition that
-   tells the guest the stay is over.
+/* The stay is over: the panel stops being the loud thing on the page.
+   It drops back to paper and collapses to one line.
 
-   This is the one mode allowed to reflow. Holding the full footprint
-   here left a 430px empty box on a phone; collapsing it costs a one-off
-   shift at the top of the page in the mode where nobody is standing at
-   a door waiting for a code. Every other mode stays at zero. */
+   This is the one mode allowed to reflow — holding the full footprint
+   left a large empty block on a phone, and by definition nobody is
+   standing at a door waiting for a code. Every other mode is zero. */
 .res[data-mode='past'] {
   height: auto;
   min-height: 0;
-  padding: var(--space-4) var(--space-5);
-  background: var(--paper);
-  border-color: var(--ink-14);
-  box-shadow: none;
+  padding: var(--space-5) 0;
+  background: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
 }
 
 html[data-mode='past'] .res-slot {
@@ -275,8 +261,6 @@ html[data-mode='past'] .res-slot {
   display: none;
 }
 
-/* On the check-in morning the panel is ACTIVE but the lock is not armed
-   yet — this line covers that gap. */
 .res:not([data-mode='active']) .keypad__hint--pending,
 .res[data-mode='active'][data-code-live='true'] .keypad__hint--pending {
   display: none;

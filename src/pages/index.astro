@@ -8,7 +8,6 @@ import PlaceCard from '../components/PlaceCard.astro';
 import MapSection from '../components/MapSection.astro';
 import Pending from '../components/Pending.astro';
 import Shot from '../components/Shot.astro';
-import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { placesInSection } from '../lib/places';
 import { formatHour } from '../lib/mode';
@@ -22,30 +21,30 @@ import { formatHour } from '../lib/mode';
 
   <main id="main">
     <!-- ============================================================
-         Hero + reservation panel
+         Hero
          ============================================================ -->
     <div class="hero wrap" id="top">
+      {/* Drop a photograph in at src to replace the wash. */}
+      <Shot caption="" class="hero__media" alt="Collier Canyon" />
+
       <h1 class="hero__title">{site.name}</h1>
       <p class="hero__tagline">{site.tagline}</p>
+
       <Reservation />
     </div>
 
     <!-- ============================================================
          House manual
          ============================================================ -->
-    <Section id="manual" title="House manual" note="Tap a heading to open it.">
+    <Section id="manual" eyebrow="Your stay" title="House manual">
       <Accordion id="getting-in" title="Getting in" open>
         <div class="prose">
           <p>
-            <button
-              class="copy"
-              type="button"
-              data-copy={site.address.full}
-              data-copy-label="Address"
-            >
-              <Icon name="copy" class="copy__icon" />
-              <span>{site.address.full}</span>
-              <span class="copy__flash" aria-hidden="true">Copied</span>
+            <button class="copy" type="button" data-copy={site.address.full} data-copy-label="Address">
+              <span class="copy__value">{site.address.full}</span>
+              <span class="copy__verb" aria-hidden="true">
+                <span class="copy__idle">Copy</span><span class="copy__done">Copied</span>
+              </span>
             </button>
           </p>
 
@@ -61,41 +60,34 @@ import { formatHour } from '../lib/mode';
 
           <p>Your code doesn't work before your check-in time.</p>
 
-          <div class="grid grid--3" style="margin-top: var(--space-5)">
-            <Shot caption="The house from the street, showing which side the stairs are on" />
-            <Shot caption="The staircase up to the apartment" />
-            <Shot caption="The keypad, close up" />
+          <div class="photo-grid" style="margin-top: var(--space-5)">
+            <Shot caption="The house from the street" />
+            <Shot caption="The stairs up" />
+            <Shot caption="The keypad" />
           </div>
 
-          <div class="callout" style="margin-top: var(--space-5)">
-            <Icon name="info" class="callout__icon" />
-            <div>
-              <p>
-                Message us any time. If it's after 10 PM and it's an emergency, call twice — the
-                second call rings through.
-              </p>
-              {
-                site.phone ? (
-                  <p>
-                    <a class="mono" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>
-                      {site.phone}
-                    </a>
-                    {site.messagingChannel && <span class="muted"> · {site.messagingChannel}</span>}
-                  </p>
-                ) : (
-                  <p class="muted small">Phone number and messaging channel to be added here.</p>
-                )
-              }
-            </div>
+          <div class="callout" style="margin-top: var(--space-6)">
+            <p>
+              Message us any time. If it's after 10 PM and it's an emergency, call twice — the second
+              call rings through.
+            </p>
+            {
+              site.phone ? (
+                <p>
+                  <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a>
+                  {site.messagingChannel && <span class="muted"> · {site.messagingChannel}</span>}
+                </p>
+              ) : (
+                <p class="muted small">Phone number and messaging channel to be added here.</p>
+              )
+            }
           </div>
         </div>
       </Accordion>
 
       <Accordion id="parking" title="Parking">
         <div class="prose">
-          <p>
-            Street parking on Collier is free and unrestricted — no permit, no street sweeping.
-          </p>
+          <p>Street parking on Collier is free and unrestricted — no permit, no street sweeping.</p>
           <p><strong>Please don't park in the driveway.</strong> That's where the bins live.</p>
           <p>
             Heads up: Hamilton St, one block over, does have street sweeping. Read the signs if you
@@ -104,27 +96,24 @@ import { formatHour } from '../lib/mode';
         </div>
       </Accordion>
 
-      <Accordion id="wifi" title="WiFi">
+      <Accordion id="wifi" title="Wi-Fi">
         <div class="prose">
-          <div class="callout">
-            <Icon name="wifi" class="callout__icon" />
-            <p>
-              Look for the network named <strong>{site.wifiSsid}</strong>. It doesn't match the name
-              of the house.
-            </p>
-          </div>
+          <p>
+            Look for the network named <strong>{site.wifiSsid}</strong>. It doesn't match the name of
+            the house.
+          </p>
 
           <div data-secret data-wifi-block>
-            <p class="muted small" style="margin-bottom: var(--space-2)">Password</p>
-            <button class="copy" type="button" data-copy-wifi aria-label="Copy the WiFi password">
-              <Icon name="copy" class="copy__icon" />
-              <span data-res-wifi>••••••••</span>
-              <span class="copy__flash" aria-hidden="true">Copied</span>
+            <button class="copy" type="button" data-copy-wifi aria-label="Copy the Wi-Fi password">
+              <span class="copy__value" data-res-wifi>••••••••</span>
+              <span class="copy__verb" aria-hidden="true">
+                <span class="copy__idle">Copy</span><span class="copy__done">Copied</span>
+              </span>
             </button>
           </div>
 
           <p class="muted small" data-no-secret>
-            The WiFi password is only shown during your stay.
+            The Wi-Fi password is only shown during your stay.
           </p>
         </div>
       </Accordion>
@@ -132,7 +121,6 @@ import { formatHour } from '../lib/mode';
       <Accordion id="comfort" title="Staying comfortable">
         <div class="prose">
           <div class="callout">
-            <Icon name="info" class="callout__icon" />
             <p>
               <strong>Close the windows before you turn on the AC or heat.</strong> It won't work
               with them open.
@@ -152,12 +140,12 @@ import { formatHour } from '../lib/mode';
           </ul>
 
           <p>
-            <strong>The thermostat goes to away mode on its own.</strong> Occupancy sensors notice when
-            nobody's moved for a while and set it back to save energy. It's not broken and it can't be
-            overridden — it'll pick back up when you're home.
+            <strong>The thermostat goes to away mode on its own.</strong> Occupancy sensors notice
+            when nobody's moved for a while and set it back to save energy. It's not broken and it
+            can't be overridden — it'll pick back up when you're home.
           </p>
 
-          <div style="max-width: 22rem; margin-top: var(--space-4)">
+          <div style="max-width: 20rem; margin-top: var(--space-5)">
             <Shot caption="The thermostat" />
           </div>
         </div>
@@ -174,17 +162,15 @@ import { formatHour } from '../lib/mode';
             standing there while the line clears.
           </p>
 
-          <div style="max-width: 22rem; margin-top: var(--space-4)">
-            <Shot caption="The hot water button and its sign" />
+          <div style="max-width: 20rem; margin-top: var(--space-5)">
+            <Shot caption="The hot water button" />
           </div>
         </div>
       </Accordion>
 
       <Accordion id="trash" title="Trash">
         <div class="prose">
-          <p>
-            The bins are in the driveway. You don't need to take them to the curb — we handle that.
-          </p>
+          <p>The bins are in the driveway. You don't need to take them to the curb — we handle that.</p>
 
           <ul class="bins">
             <li>
@@ -192,17 +178,17 @@ import { formatHour } from '../lib/mode';
               <span><strong>Grey</strong> — landfill trash</span>
             </li>
             <li>
-              <span class="swatch" style="background:#3e6ea8" aria-hidden="true"></span>
+              <span class="swatch" style="background:#4a7f94" aria-hidden="true"></span>
               <span><strong>Blue</strong> — recycling</span>
             </li>
             <li>
-              <span class="swatch" style="background:#5f8a4a" aria-hidden="true"></span>
+              <span class="swatch" style="background:#6c8459" aria-hidden="true"></span>
               <span><strong>Green</strong> — food scraps and yard waste</span>
             </li>
           </ul>
 
-          <div style="max-width: 22rem; margin-top: var(--space-4)">
-            <Shot caption="The driveway with all three bins" />
+          <div style="max-width: 20rem; margin-top: var(--space-5)">
+            <Shot caption="The bins" />
           </div>
         </div>
       </Accordion>
@@ -225,9 +211,9 @@ import { formatHour } from '../lib/mode';
           {
             site.appliances.map((appliance) => (
               <details class="acc" id={`appliance-${appliance.id}`}>
-                <summary class="acc__summary" style="font-size: var(--step-0)">
+                <summary class="acc__summary" style="font-size: var(--step-0); min-height: 3.25rem">
                   {appliance.name}
-                  <Icon name="chevron" class="acc__chevron" />
+                  <span class="acc__chevron" aria-hidden="true" />
                 </summary>
                 <div class="acc__body">
                   {appliance.body ? (
@@ -243,17 +229,12 @@ import { formatHour } from '../lib/mode';
               </details>
             ))
           }
-
-          <div style="max-width: 22rem; margin-top: var(--space-5)">
-            <Shot caption="The washer and dryer" />
-          </div>
         </div>
       </Accordion>
 
       <Accordion id="the-apartment" title="The apartment">
         <div class="prose">
-          <p class="muted">Photographs to come.</p>
-          <div class="grid grid--3">
+          <div class="photo-grid">
             <Shot caption="Living room" />
             <Shot caption="Bedroom one" />
             <Shot caption="Bedroom two" />
@@ -299,48 +280,45 @@ import { formatHour } from '../lib/mode';
     <!-- ============================================================
          Recommendations
          ============================================================ -->
-    <Section id="eat" title="Eat and drink" note="Places we actually go.">
+    <Section id="eat" eyebrow="Nearby" title="Eat and drink" note="Places we actually go.">
       <div class="grid">
         {placesInSection('eat').map((place) => <PlaceCard place={place} />)}
       </div>
-      <div class="card" style="margin-top: var(--space-4)">
-        <p class="muted small">
-          Coffee, bakeries and groceries are still to come — Adams Ave has several within walking
-          distance and we want to name the ones we actually send people to rather than list
-          everything.
-        </p>
-      </div>
+      <p class="muted small" style="margin-top: var(--space-5); max-width: var(--measure)">
+        Coffee, bakeries and groceries are still to come — Adams Ave has several within walking
+        distance and we want to name the ones we actually send people to rather than list everything.
+      </p>
     </Section>
 
-    <Section id="map" title="Map" note="Tap a pin for details, or filter with the chips.">
+    <Section id="map" eyebrow="Orientation" title="Map" note="Tap a pin for details, or filter by category.">
       <MapSection />
     </Section>
 
-    <Section id="beaches" title="Beaches" note="Parking is the whole game. Plan for it.">
+    <Section id="beaches" eyebrow="Nearby" title="Beaches" note="Parking is the whole game. Plan for it.">
       <div class="grid">
         {placesInSection('beaches').map((place) => <PlaceCard place={place} />)}
       </div>
     </Section>
 
-    <Section id="things-to-do" title="Things to do">
+    <Section id="things-to-do" eyebrow="Nearby" title="Things to do">
       <div class="grid">
         {placesInSection('things-to-do').map((place) => <PlaceCard place={place} />)}
       </div>
     </Section>
 
-    <Section id="outdoors" title="Outdoors">
+    <Section id="outdoors" eyebrow="Nearby" title="Outdoors">
       <div class="grid">
         {placesInSection('outdoors').map((place) => <PlaceCard place={place} />)}
       </div>
     </Section>
 
-    <Section id="with-kids" title="With kids">
+    <Section id="with-kids" eyebrow="Nearby" title="With kids">
       <div class="grid">
         {placesInSection('with-kids').map((place) => <PlaceCard place={place} />)}
       </div>
     </Section>
 
-    <Section id="day-trips" title="Day trips" note="All of these want a car and most of a day.">
+    <Section id="day-trips" eyebrow="Further out" title="Day trips" note="All of these want a car and most of a day.">
       <div class="grid">
         {placesInSection('day-trips').map((place) => <PlaceCard place={place} />)}
       </div>
@@ -349,7 +327,7 @@ import { formatHour } from '../lib/mode';
     <!-- ============================================================
          Practical
          ============================================================ -->
-    <Section id="getting-around" title="Getting around">
+    <Section id="getting-around" eyebrow="Practical" title="Getting around">
       <div class="prose">
         <p>
           The airport is about fifteen minutes away, which is the shortest airport run of any big
@@ -357,8 +335,8 @@ import { formatHour } from '../lib/mode';
         </p>
         <p>
           Rideshare is everywhere and it's how most guests get around. The MTS trolley is clean and
-          cheap and genuinely useful for downtown, Old Town and the border — less so for the
-          beaches. Scooters and e-bikes are usually scattered along Adams Ave.
+          cheap and genuinely useful for downtown, Old Town and the border — less so for the beaches.
+          Scooters and e-bikes are usually scattered along Adams Ave.
         </p>
         <p>
           You don't need a car to stay here. You do need one for Julian, Temecula, the Safari Park,
@@ -367,7 +345,7 @@ import { formatHour } from '../lib/mode';
       </div>
     </Section>
 
-    <Section id="weather" title="Weather">
+    <Section id="weather" eyebrow="Practical" title="Weather">
       <div class="prose">
         <p>
           <strong>June Gloom is real.</strong> From late May into early July, mornings come in grey
@@ -389,8 +367,8 @@ import { formatHour } from '../lib/mode';
     <!-- ============================================================
          PAST mode only
          ============================================================ -->
-    <Section id="come-back" title="Come back" class="comeback">
-      <div class="card prose">
+    <Section id="come-back" eyebrow="Until next time" title="Come back" class="comeback">
+      <div class="prose">
         <p>
           Thanks for staying. If you're coming back to San Diego, book with us directly — it's
           cheaper for you and better for us.
@@ -401,7 +379,6 @@ import { formatHour } from '../lib/mode';
             <p>
               <a class="btn" href={site.directBookingUrl} target="_blank" rel="noopener noreferrer">
                 Book direct
-                <Icon name="external" class="copy__icon" />
               </a>
             </p>
           ) : (
@@ -412,9 +389,10 @@ import { formatHour } from '../lib/mode';
         {
           site.reviewUrl ? (
             <p>
-              And if you have a minute, <a href={site.reviewUrl} target="_blank" rel="noopener noreferrer">
-                leave us a review{site.reviewPlatform ? ` on ${site.reviewPlatform}` : ''}</a>. It
-              makes a real difference.
+              And if you have a minute,{' '}
+              <a href={site.reviewUrl} target="_blank" rel="noopener noreferrer">
+                leave us a review{site.reviewPlatform ? ` on ${site.reviewPlatform}` : ''}
+              </a>. It makes a real difference.
             </p>
           ) : (
             <Pending what="The review link" />
@@ -426,14 +404,12 @@ import { formatHour } from '../lib/mode';
 
   <footer class="footer">
     <div class="wrap">
-      <p>{site.name} · <span class="mono">{site.address.full}</span></p>
+      <p>{site.name} · {site.address.full}</p>
       {
         site.stroLicense ? (
-          <p>
-            City of San Diego STRO licence <span class="mono">{site.stroLicense}</span>
-          </p>
+          <p>City of San Diego STRO licence {site.stroLicense}</p>
         ) : (
-          <p class="muted">City of San Diego STRO licence number to be displayed here.</p>
+          <p>City of San Diego STRO licence number to be displayed here.</p>
         )
       }
     </div>

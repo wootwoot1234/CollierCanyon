@@ -1,6 +1,4 @@
 ---
-import Icon from './Icon.astro';
-
 interface Props {
   id: string;
   title: string;
@@ -10,11 +8,12 @@ interface Props {
 const { id, title, open = false } = Astro.props;
 ---
 
-{/* Native <details>, so the house manual works with JavaScript off. */}
+{/* Native <details>, so the house manual works with JavaScript off.
+    The marker is a CSS plus that rotates into a minus — no icon file. */}
 <details class="acc" id={id} open={open}>
   <summary class="acc__summary">
     {title}
-    <Icon name="chevron" class="acc__chevron" />
+    <span class="acc__chevron" aria-hidden="true"></span>
   </summary>
   <div class="acc__body">
     <slot />

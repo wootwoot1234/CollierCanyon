@@ -2,16 +2,18 @@
 interface Props {
   id: string;
   title: string;
+  eyebrow?: string;
   note?: string;
   class?: string;
 }
 
-const { id, title, note, class: className } = Astro.props;
+const { id, title, eyebrow, note, class: className } = Astro.props;
 ---
 
 <section class:list={['section', className]} id={id} aria-labelledby={`${id}-title`}>
   <div class="wrap">
     <div class="section__head">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       <h2 class="section__title" id={`${id}-title`}>{title}</h2>
       {note && <p class="section__note">{note}</p>}
     </div>

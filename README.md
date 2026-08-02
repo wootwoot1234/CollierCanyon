@@ -148,6 +148,32 @@ regression is still visible.
 
 ---
 
+## Design
+
+Modern minimalist. A warm off-white page, near-black text, hairline rules, generous space. No cards,
+no shadows, no monospace — emphasis comes from contrast and whitespace rather than from colour,
+borders or boxes.
+
+- **Type** — Instrument Serif for display, Inter for everything else. Both self-hosted, 206 KB across
+  7 files, split by `unicode-range`.
+- **The reservation panel is the only dark element on the page.** In a palette this quiet, value does
+  the job a signal colour would; nothing else is inverted, so the eye lands there first.
+- **The door code is four large numerals**, not keycaps. Tap anywhere on them to copy.
+- **Photographs are the structure.** Empty slots render as a soft wash with a quiet caption, never a
+  dashed outline — an unfilled slot should read as restraint, not as scaffolding. Aspect ratios are
+  held, so dropping real images in moves nothing.
+
+### Adding photographs
+
+Put files in `public/photos/` and pass `src` to the `Shot` component:
+
+```astro
+<Shot caption="The house from the street" src="/photos/street.jpg" alt="…" />
+```
+
+The hero is the first `Shot` in `src/pages/index.astro`; give it a wide image (it renders 21:9 above
+768px, 3:2 below).
+
 ## Structure
 
 ```

@@ -27,16 +27,16 @@ const UA =
 
 const CSS_URL =
   'https://fonts.googleapis.com/css2' +
-  '?family=Bricolage+Grotesque:opsz,wght@12..96,400..800' +
-  '&family=Public+Sans:ital,wght@0,400..700;1,400..600' +
-  '&family=DM+Mono:wght@400;500' +
+  '?family=Instrument+Serif:ital@0;1' +
+  '&family=Inter:wght@100..900' +
   '&display=swap';
 
 /** family -> subsets to keep. Everything else is dropped. */
 const KEEP: Record<string, string[]> = {
-  'Bricolage Grotesque': ['latin', 'latin-ext', 'vietnamese'],
-  'Public Sans': ['latin', 'latin-ext', 'vietnamese'],
-  'DM Mono': ['latin', 'latin-ext'],
+  // Editorial display face — high contrast, quiet, no personality tics.
+  'Instrument Serif': ['latin', 'latin-ext'],
+  // Neutral UI/body face. Carries everything else, including numerals.
+  Inter: ['latin', 'latin-ext', 'vietnamese'],
 };
 
 interface Face {

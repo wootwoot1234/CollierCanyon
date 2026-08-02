@@ -3,71 +3,65 @@
 /* ==================================================================
    Tokens
 
-   The palette comes from what's out the window — marine layer,
-   chaparral, dry canyon grass, dusk. Not beach resort.
+   Modern minimalist: a warm off-white page, near-black text, hairline
+   rules, and one dark block. Emphasis comes from contrast and space
+   rather than from colour, borders or shadows.
 
-   --signal appears nowhere except the reservation panel. That
-   scarcity is what makes the panel read as the important thing.
+   The reservation panel is the only dark element on the page. That is
+   what makes it read as the important thing — the same job the old
+   --signal red did, done with value instead of hue.
    ================================================================== */
 
 :root {
-  --ink: #1b2420;
-  --haze: #e9ebe6;
-  --paper: #f6f7f4;
-  --sage: #6e8b5c;
-  --dusk: #37476b;
-  --signal: #c1553f;
+  --paper: #fcfbf9;
+  --surface: #ffffff;
+  --wash: #f4f1ec;
 
-  /* Derived, so the six above stay the single source of truth. */
-  --ink-70: color-mix(in srgb, var(--ink) 70%, var(--haze));
-  --ink-55: color-mix(in srgb, var(--ink) 55%, var(--haze));
-  --ink-30: color-mix(in srgb, var(--ink) 30%, var(--haze));
-  --ink-14: color-mix(in srgb, var(--ink) 14%, var(--haze));
-  --ink-08: color-mix(in srgb, var(--ink) 8%, var(--haze));
-  --sage-deep: color-mix(in srgb, var(--sage) 80%, var(--ink));
-  --dusk-deep: color-mix(in srgb, var(--dusk) 85%, var(--ink));
-  --signal-deep: color-mix(in srgb, var(--signal) 82%, var(--ink));
+  --ink: #191817;
+  --body: #4a4844;
+  --muted: #8a8680;
+  --line: #e7e3dd;
+  --line-strong: #d6d1c8;
 
-  /* Map pins, §5 */
-  --pin-home: #1b2420;
-  --pin-food: #c1553f;
+  /* Used sparingly — a mark, never a fill. */
+  --accent: #a8563c;
+
+  --on-dark: #f7f5f2;
+  --on-dark-muted: #a8a49d;
+
+  /* Map pins keep their categorical hues; muted to sit on this page. */
+  --pin-home: #191817;
+  --pin-food: #a8563c;
   --pin-supply: #8a6e4b;
-  --pin-beach: #3e8ea8;
-  --pin-outdoor: #6e8b5c;
-  --pin-attraction: #5b5490;
-  --pin-kids: #c98a2e;
+  --pin-beach: #4a7f94;
+  --pin-outdoor: #6c8459;
+  --pin-attraction: #5f5885;
+  --pin-kids: #bd8434;
 
-  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Public Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.89rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
-  --step-1: clamp(1.2rem, 1.13rem + 0.35vw, 1.4rem);
-  --step-2: clamp(1.45rem, 1.32rem + 0.62vw, 1.8rem);
-  --step-3: clamp(1.75rem, 1.53rem + 1.05vw, 2.35rem);
-  --step-4: clamp(2.2rem, 1.75rem + 2.1vw, 3.4rem);
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.5rem, 1.32rem + 0.9vw, 2.1rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.1rem);
+  --step-4: clamp(2.75rem, 1.9rem + 4.2vw, 5.25rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
+  --space-6: 2.25rem;
+  --space-7: clamp(3rem, 7vw, 5rem);
+  --space-8: clamp(4rem, 10vw, 7.5rem);
 
-  --radius: 10px;
-  --radius-lg: 16px;
-  --measure: 34rem;
-  --page: 60rem;
-  --header-h: 3.25rem;
-
-  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
-  --shadow: 0 2px 4px color-mix(in srgb, var(--ink) 6%, transparent),
-    0 8px 24px color-mix(in srgb, var(--ink) 7%, transparent);
-
-  /* Tap targets never drop below this. §6 quality floor. */
+  --radius: 4px;
+  --radius-lg: 8px;
+  --measure: 36rem;
+  --page: 70rem;
+  --header-h: 3.5rem;
   --tap: 44px;
 }
 
@@ -88,25 +82,25 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  /* Anchors land below the sticky header rather than under it. */
   scroll-padding-top: calc(var(--header-h) + var(--space-4));
 }
 
 body {
   min-height: 100svh;
-  background: var(--haze);
-  color: var(--ink);
+  background: var(--paper);
+  color: var(--body);
   font-family: var(--font-body);
   font-size: var(--step-0);
-  line-height: 1.6;
+  line-height: 1.65;
   font-synthesis-weight: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-wrap: break-word;
 }
 
 img,
-svg {
+svg,
+video {
   display: block;
   max-width: 100%;
 }
@@ -123,9 +117,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.018em;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -135,96 +130,68 @@ li {
 }
 
 a {
-  color: var(--dusk);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+  transition: border-color 160ms ease;
 }
 
 a:hover {
-  color: var(--dusk-deep);
+  border-bottom-color: var(--ink);
 }
 
-/* Visible focus everywhere, never removed. */
 :focus-visible {
-  outline: 2px solid var(--dusk);
-  outline-offset: 2px;
-  border-radius: 3px;
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--sage) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 /* ==================================================================
-   The mono rule
-
-   Anything the guest has to physically type into a device is mono.
-   Anything they only read is Public Sans. Mono means: this is data
-   you enter somewhere. Applied consistently it teaches itself in
-   one screen.
-   ================================================================== */
-
-.mono,
-.data {
-  font-family: var(--font-mono);
-  font-feature-settings: 'ss01';
-  letter-spacing: -0.01em;
-}
-
-.data {
-  font-size: 0.94em;
-  background: var(--ink-08);
-  border: 1px solid var(--ink-14);
-  border-radius: 6px;
-  padding: 0.12em 0.42em;
-  white-space: nowrap;
-}
-
-/* ==================================================================
-   Layout
+   Utilities
    ================================================================== */
 
 .wrap {
   width: 100%;
   max-width: var(--page);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 2rem);
-}
-
-.prose > * + * {
-  margin-top: var(--space-4);
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
 }
 
 .prose {
   max-width: var(--measure);
 }
 
+.prose > * + * {
+  margin-top: var(--space-4);
+}
+
 .prose strong {
-  font-weight: 650;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .prose ul {
-  padding-left: 1.15rem;
+  padding-left: 1.1rem;
   display: grid;
   gap: var(--space-2);
 }
 
 .prose li::marker {
-  color: var(--sage-deep);
-}
-
-.lede {
-  font-size: var(--step-1);
-  color: var(--ink-70);
-  line-height: 1.45;
+  color: var(--muted);
 }
 
 .muted {
-  color: var(--ink-55);
+  color: var(--muted);
 }
 
 .small {
   font-size: var(--step--1);
+  line-height: 1.55;
 }
 
 .visually-hidden {
@@ -241,22 +208,32 @@ a:hover {
 
 .skip-link {
   position: absolute;
-  left: var(--space-3);
-  top: var(--space-3);
+  left: var(--space-4);
+  top: var(--space-4);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background: var(--paper);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transform: translateY(-200%);
+  transform: translateY(-250%);
 }
 
 .skip-link:focus {
   transform: none;
 }
 
+/* Small caps label — replaces the old accent bar above headings. */
+.eyebrow {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* ==================================================================
-   Header — sticky, compact, horizontal section jump
+   Header — a hairline and a name. Nothing else.
    ================================================================== */
 
 .header {
@@ -266,47 +243,42 @@ a:hover {
   height: var(--header-h);
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  background: color-mix(in srgb, var(--haze) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--ink-14);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: saturate(1.2) blur(12px);
+  border-bottom: 1px solid var(--line);
 }
 
 .header__inner {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-5);
   width: 100%;
   max-width: var(--page);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 2rem);
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
   min-width: 0;
 }
 
 .header__mark {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--step--1);
+  font-size: 1.0625rem;
   letter-spacing: -0.01em;
-  text-decoration: none;
   color: var(--ink);
   white-space: nowrap;
   flex: none;
-}
-
-.header__mark:hover {
-  color: var(--ink);
+  border: 0;
 }
 
 .jump {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--space-5);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   min-width: 0;
-  /* Fade the overflow edge instead of showing a hard cut. */
-  mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+  /* Fade only the right edge. Fading the left clipped the first item,
+     which is visible at rest and so must never be cut. */
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
 }
 
 .jump::-webkit-scrollbar {
@@ -317,166 +289,147 @@ a:hover {
   flex: none;
   display: inline-flex;
   align-items: center;
-  padding: 0 var(--space-3);
-  height: calc(var(--header-h) - 0.9rem);
-  border-radius: 999px;
+  height: var(--header-h);
   font-size: var(--step--1);
-  color: var(--ink-70);
-  text-decoration: none;
+  color: var(--muted);
   white-space: nowrap;
-  transition: background-color 120ms ease, color 120ms ease;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  transition: color 160ms ease;
 }
 
 .jump a:hover {
-  background: var(--ink-08);
   color: var(--ink);
 }
 
 .jump a[aria-current='true'] {
-  background: var(--ink);
-  color: var(--haze);
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 /* ==================================================================
-   Hero
+   Hero — photograph first
    ================================================================== */
 
 .hero {
-  padding-block: clamp(2.5rem, 8vw, 4.5rem) var(--space-5);
+  padding-top: var(--space-7);
+}
+
+/* Doubled class: `.shot` also sets an aspect-ratio and is defined later,
+   so a single `.hero__media` would lose the cascade to it. */
+.shot.hero__media {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 48rem) {
+  .shot.hero__media {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero__title {
+  margin-top: var(--space-6);
   font-size: var(--step-4);
-  font-weight: 700;
-  letter-spacing: -0.032em;
-  line-height: 0.98;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
 }
 
 .hero__tagline {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   font-size: var(--step-1);
-  color: var(--ink-70);
-  max-width: 24ch;
-  line-height: 1.35;
+  color: var(--muted);
+  max-width: 30ch;
+  line-height: 1.45;
 }
 
 /* ==================================================================
-   Sections and cards
+   Sections — separated by air and a hairline, not by cards
    ================================================================== */
 
-/* No scroll-margin here: `scroll-padding-top` on <html> already offsets
-   anchor targets past the sticky header. Setting both makes them add up,
-   which lands every section a full header lower than intended. */
 .section {
-  padding-block: var(--space-7);
-}
-
-.section + .section {
-  border-top: 1px solid var(--ink-14);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--line);
 }
 
 .section__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-  margin-bottom: var(--space-5);
-}
-
-/* Below this the title and its note fight for the same line, so the note
-   drops underneath instead of being squeezed into three words a row. */
-@media (max-width: 33rem) {
-  .section__head {
-    flex-direction: column;
-  }
+  margin-bottom: var(--space-6);
 }
 
 .section__title {
-  font-size: var(--step-3);
-  font-weight: 650;
-}
-
-.section__title::before {
-  content: '';
-  display: block;
-  width: 2.25rem;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--sage);
-  margin-bottom: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--step-2);
 }
 
 .section__note {
-  font-size: var(--step--1);
-  color: var(--ink-55);
+  margin-top: var(--space-3);
+  font-size: var(--step-0);
+  color: var(--muted);
+  max-width: 40ch;
 }
 
-.card {
-  background: var(--paper);
-  border: 1px solid var(--ink-14);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  box-shadow: var(--shadow-sm);
-}
+/* ==================================================================
+   Places — rows, not cards
+   ================================================================== */
 
 .grid {
   display: grid;
-  gap: var(--space-4);
+  gap: 0;
   grid-template-columns: 1fr;
+  border-top: 1px solid var(--line);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 46rem) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 4rem);
   }
 }
-
-@media (min-width: 940px) {
-  .grid--3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Recommendation card */
 
 .place {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
 }
 
-.place__top {
+.place__name {
   display: flex;
-  align-items: flex-start;
+  align-items: baseline;
   gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .place__dot {
   flex: none;
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
   border-radius: 999px;
-  margin-top: 0.48em;
-  background: var(--dot, var(--sage));
-}
-
-.place__name {
-  font-size: var(--step-1);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  background: var(--dot, var(--muted));
+  transform: translateY(-0.25em);
 }
 
 .place__address {
-  font-family: var(--font-mono);
   font-size: var(--step--1);
-  color: var(--ink-55);
-  line-height: 1.45;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .place__note {
-  color: var(--ink-70);
+  color: var(--body);
   flex: 1;
 }
 
@@ -484,96 +437,81 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-2);
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+  font-size: var(--step--1);
+}
+
+.place__foot a,
+.place__foot button {
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: none;
+  padding: 0 0 1px;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 0;
+  transition: border-color 160ms ease;
+}
+
+.place__foot a:hover,
+.place__foot button:hover {
+  border-bottom-color: var(--ink);
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  font-size: var(--step--1);
-  font-weight: 600;
-  padding: 0.2em 0.6em;
-  border-radius: 999px;
-  background: var(--ink-08);
-  color: var(--ink-70);
-  white-space: nowrap;
-}
-
-.badge--walk {
-  background: color-mix(in srgb, var(--sage) 20%, var(--paper));
-  color: var(--sage-deep);
+  color: var(--muted);
+  border: 0;
 }
 
 /* ==================================================================
-   Buttons and links with real tap targets
+   Buttons — quiet by default
    ================================================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45em;
+  gap: 0.5em;
   min-height: var(--tap);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--ink-14);
-  border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-dark);
   font-size: var(--step--1);
-  font-weight: 600;
-  text-decoration: none;
+  font-weight: 500;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: opacity 160ms ease;
 }
 
 .btn:hover {
-  background: var(--ink-08);
-  color: var(--ink);
-}
-
-.btn--quiet {
-  min-height: 2rem;
-  padding: 0 var(--space-3);
-  background: transparent;
-  font-weight: 500;
-  color: var(--ink-70);
-}
-
-/* A link that sits inside a 44px hit area without looking like a button. */
-.tap {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
+  opacity: 0.86;
+  color: var(--on-dark);
 }
 
 /* ==================================================================
-   Accordions — native <details>, so they work without JS
+   Accordions — a rule, a title, a mark
    ================================================================== */
 
 .acc {
-  background: var(--paper);
-  border: 1px solid var(--ink-14);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  border-bottom: 1px solid var(--line);
 }
 
-.acc + .acc {
-  margin-top: var(--space-3);
+.acc:first-of-type {
+  border-top: 1px solid var(--line);
 }
 
 .acc__summary {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  min-height: var(--tap);
-  padding: var(--space-3) var(--space-5);
+  gap: var(--space-4);
+  min-height: 4rem;
+  padding-block: var(--space-3);
   font-family: var(--font-display);
   font-size: var(--step-1);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  color: var(--ink);
+  letter-spacing: -0.01em;
   cursor: pointer;
   list-style: none;
 }
@@ -583,49 +521,49 @@ a:hover {
 }
 
 .acc__summary:hover {
-  background: var(--ink-08);
+  color: var(--accent);
 }
 
+/* A thin plus that becomes a minus. */
 .acc__chevron {
+  position: relative;
   flex: none;
   margin-left: auto;
-  width: 1.1rem;
-  height: 1.1rem;
-  color: var(--ink-55);
-  transition: transform 180ms ease;
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
 }
 
-.acc[open] .acc__chevron {
-  transform: rotate(180deg);
+.acc__chevron::before,
+.acc__chevron::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: currentColor;
+  transition: transform 240ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.acc__chevron::after {
+  transform: rotate(90deg);
+}
+
+.acc[open] .acc__chevron::after {
+  transform: rotate(0deg);
 }
 
 .acc__body {
-  padding: 0 var(--space-5) var(--space-5);
-}
-
-.acc__body > .prose {
-  padding-top: var(--space-1);
+  padding-bottom: var(--space-6);
+  max-width: var(--measure);
 }
 
 /* ==================================================================
-   Callout — the "close the windows" class of instruction
+   Callout — a rule and an indent, no box
    ================================================================== */
 
 .callout {
-  display: flex;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--sage) 14%, var(--paper));
-  border: 1px solid color-mix(in srgb, var(--sage) 32%, transparent);
-}
-
-.callout__icon {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-top: 0.18em;
-  color: var(--sage-deep);
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--ink);
 }
 
 .callout p {
@@ -633,14 +571,12 @@ a:hover {
 }
 
 .callout p + p {
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
 }
-
-/* Bins */
 
 .bins {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   list-style: none;
   padding: 0;
 }
@@ -648,19 +584,22 @@ a:hover {
 .bins li {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .bins .swatch {
   flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 5px;
-  border: 1px solid var(--ink-30);
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
 }
 
 /* ==================================================================
-   Photo placeholders — sized now so real photos drop in without reflow
+   Photographs
+
+   Placeholders are a soft wash with a quiet caption — never a dashed
+   box. The aspect ratio is held so a real photograph drops in without
+   moving anything.
    ================================================================== */
 
 .shot {
@@ -669,15 +608,9 @@ a:hover {
   place-items: center;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--ink-08),
-    var(--ink-08) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-  border: 1px dashed var(--ink-30);
-  color: var(--ink-55);
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--wash) 0%, #eae5dd 100%);
+  color: var(--muted);
   font-size: var(--step--1);
   text-align: center;
   padding: var(--space-4);
@@ -689,59 +622,57 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: inherit;
+}
+
+.photo-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
 
 /* ==================================================================
-   Copy button
+   Copy control — a value and a quiet verb
    ================================================================== */
 
 .copy {
-  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
+  align-items: baseline;
+  gap: var(--space-3);
   min-height: var(--tap);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--ink-14);
-  border-radius: var(--radius);
-  background: var(--paper);
-  font-family: var(--font-mono);
-  font-size: var(--step-0);
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
   text-align: left;
+  color: var(--ink);
 }
 
-.copy:hover {
-  background: var(--ink-08);
+.copy__value {
+  font-size: var(--step-1);
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: border-color 160ms ease;
 }
 
-.copy__icon {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-  color: var(--ink-55);
+.copy:hover .copy__value {
+  border-bottom-color: var(--ink);
 }
 
-.copy[data-copied='true'] .copy__icon {
-  color: var(--sage-deep);
-}
-
-.copy__flash {
-  position: absolute;
-  inset-inline-end: var(--space-3);
-  inset-block-start: -1.6rem;
-  font-family: var(--font-body);
+.copy__verb {
   font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--sage-deep);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 160ms ease;
+  color: var(--muted);
+  flex: none;
 }
 
-.copy[data-copied='true'] .copy__flash {
-  opacity: 1;
+.copy__done,
+.copy[data-copied='true'] .copy__idle {
+  display: none;
+}
+
+.copy[data-copied='true'] .copy__done {
+  display: inline;
+  color: var(--accent);
 }
 
 /* ==================================================================
@@ -750,8 +681,8 @@ a:hover {
 
 .footer {
   padding-block: var(--space-7) var(--space-8);
-  border-top: 1px solid var(--ink-14);
-  color: var(--ink-55);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   font-size: var(--step--1);
 }
 
@@ -760,9 +691,7 @@ a:hover {
 }
 
 /* ==================================================================
-   Motion
-
-   One page-load reveal on the reservation panel, nothing else.
+   Motion — one reveal on the reservation panel, nothing else.
    ================================================================== */
 
 @media (prefers-reduced-motion: reduce) {

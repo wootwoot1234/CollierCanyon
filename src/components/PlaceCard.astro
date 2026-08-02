@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import { directionsUrl, distanceLabel, isMapped, type Place } from '../lib/places';
 
 interface Props {
@@ -11,45 +10,34 @@ const label = distanceLabel(place);
 const mapped = isMapped(place);
 ---
 
-<article class="card place" id={`place-${place.id}`} style={`--dot: var(--pin-${place.category})`}>
-  <div class="place__top">
+{/* A row, not a card. The category colour appears only as a small dot,
+    so the map legend still reads without the page turning into boxes. */}
+<article class="place" id={`place-${place.id}`} style={`--dot: var(--pin-${place.category})`}>
+  <h3 class="place__name">
     <span class="place__dot" aria-hidden="true"></span>
-    <div>
-      <h3 class="place__name">{place.name}</h3>
-      {/* Mono: this is an address you type into something. */}
-      <p class="place__address">{place.address}</p>
-    </div>
-  </div>
+    {place.name}
+  </h3>
 
+  <p class="place__address">{place.address}</p>
   <p class="place__note">{place.note}</p>
 
   <div class="place__foot">
-    {label && <span class:list={['badge', place.walkable && 'badge--walk']}>{label}</span>}
+    {label && <span class="badge">{label}</span>}
 
     {
       mapped && (
-        <button class="btn btn--quiet" type="button" data-show-on-map={place.id}>
-          <Icon name="map" class="copy__icon" />
+        <button type="button" data-show-on-map={place.id}>
           On the map
         </button>
       )
     }
 
-    <a
-      class="btn btn--quiet"
-      href={directionsUrl(place.address)}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Directions
-      <Icon name="external" class="copy__icon" />
-    </a>
+    <a href={directionsUrl(place.address)} target="_blank" rel="noopener noreferrer">Directions</a>
 
     {
       place.url && (
-        <a class="btn btn--quiet" href={place.url} target="_blank" rel="noopener noreferrer">
+        <a href={place.url} target="_blank" rel="noopener noreferrer">
           Website
-          <Icon name="external" class="copy__icon" />
         </a>
       )
     }
