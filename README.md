@@ -183,15 +183,23 @@ eyeballed rather than surveyed, and a pin that is 100m out should never send any
 
 ## Deployment
 
-GitHub Actions builds on push to `main` and publishes `dist/` to Pages. The workflow runs the token
-tests and the typecheck first, then asserts `noindex`, the `robots.txt` disallow, the `CNAME`, and
-that no literal WiFi password reached the build output.
+GitHub Actions tests every branch and publishes `dist/` to Pages from **the default branch**. The
+workflow runs the token tests and the typecheck first, then asserts `noindex`, the `robots.txt`
+disallow, the `CNAME`, and that no literal WiFi password reached the build output.
+
+The deploy is gated on `github.event.repository.default_branch` rather than a hardcoded `main`, so
+renaming the default branch will not silently stop deployments.
 
 **One-time setup:**
 
 1. Repository → Settings → Pages → Source: **GitHub Actions**.
 2. Cloudflare DNS: `guide` CNAME → `<user>.github.io`, **proxied**, SSL/TLS mode **Full (strict)**.
 3. Confirm `public/CNAME` still reads `guide.colliercanyon.com`.
+
+> **This repository is public.** That is fine as built — no door code, WiFi password, phone number or
+> licence number is committed; they arrive in the URL or are still unset. Keep it that way: if you ever
+> paste a real WiFi password into `site.ts`, make the repo private first. The workflow's credential
+> check will catch the obvious case, not every case.
 
 After the first deploy, check `curl -sI https://guide.colliercanyon.com` and confirm the page carries
 `noindex` (`curl -s … | grep robots`).
