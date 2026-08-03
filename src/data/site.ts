@@ -17,6 +17,17 @@ export interface Appliance {
 export const site = {
   name: 'Collier Canyon',
   tagline: '2 bedrooms on the edge of a canyon in Normal Heights.',
+
+  /**
+   * Page title and link preview. Nothing here is reservation-specific: a
+   * preview scraper never runs the decoder, so a shared link shows the house
+   * rather than anybody's door code.
+   */
+  shareTitle: 'Collier Canyon guest guide',
+  shareDescription:
+    'Everything you need for your stay at 2526 Collier Ave in Normal Heights, San Diego. ' +
+    'Getting in, the house manual, and the places we actually go.',
+  shareImage: '/og.png',
   neighborhood: 'Normal Heights',
   address: {
     street: '2526 Collier Ave',

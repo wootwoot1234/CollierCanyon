@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  Source for the link-preview image. Rendered to public/og.png at 1200x630 by
+  scripts/og-image.mjs. Uses the site's own fonts and palette so a shared link
+  looks like the page it opens.
+
+  To use a photograph instead, set --photo to a url() and it fills the frame.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Instrument Serif';
+        src: url('../public/fonts/instrument-serif-400-latin.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'Inter';
+        src: url('../public/fonts/inter-var-latin.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+
+      * { margin: 0; box-sizing: border-box; }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 82px 90px;
+        background: #fcfbf9;
+        background-image: var(--photo, none);
+        background-size: cover;
+        background-position: center;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+      }
+
+      /* A quiet wash so the type sits on something, photo or not. */
+      .field {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(90% 70% at 78% 18%, #f0ece4 0%, transparent 62%),
+          linear-gradient(158deg, #f7f4ee 0%, #ebe7de 58%, #e2ddd2 100%);
+      }
+
+      .content { position: relative; }
+
+      .eyebrow {
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #8a8680;
+        margin-bottom: 26px;
+      }
+
+      h1 {
+        font-family: 'Instrument Serif', serif;
+        font-weight: 400;
+        font-size: 132px;
+        line-height: 0.92;
+        letter-spacing: -0.035em;
+        color: #191817;
+      }
+
+      p {
+        margin-top: 26px;
+        font-size: 31px;
+        line-height: 1.4;
+        color: #4a4844;
+        max-width: 22ch;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="field"></div>
+    <div class="content">
+      <span class="eyebrow">Guest guide</span>
+      <h1>Collier Canyon</h1>
+      <p>2 bedrooms on the edge of a canyon in Normal Heights, San Diego.</p>
+    </div>
+  </body>
+</html>

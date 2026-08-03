@@ -1,4 +1,27 @@
 # This is a private guest guidebook, not a marketing page. The root domain
 # colliercanyon.com is what should rank; this subdomain must not.
+#
+# Search engines stay out entirely.
 User-agent: *
 Disallow: /
+
+# Link-preview scrapers are allowed through, so a guest sharing their link in
+# Messages, WhatsApp or Slack gets a card instead of a bare URL. These fetch a
+# page to read its og: tags and do not add it to a search index, and the
+# noindex meta on the page still applies to every one of them.
+#
+# Without this block the rule above would apply and most of these would refuse
+# to fetch at all, so the og: tags would never be read.
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: WhatsApp
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: LinkedInBot
+User-agent: TelegramBot
+User-agent: SkypeUriPreview
+User-agent: redditbot
+User-agent: Applebot
+Allow: /

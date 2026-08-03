@@ -69,6 +69,19 @@ jobs:
           fi
           echo "all asset references are relative"
 
+      - name: Verify link previews will resolve
+        run: |
+          set -euo pipefail
+          # A scraper has no page to resolve a relative path against, so these
+          # must stay absolute even though every asset reference is rewritten
+          # relative. Also catches the image going missing from the build.
+          grep -q 'property="og:image" content="https://' dist/index.html
+          grep -q 'property="og:url" content="https://' dist/index.html
+          grep -q 'name="twitter:card" content="summary_large_image"' dist/index.html
+          test -s dist/og.png
+          grep -q 'User-agent: Twitterbot' dist/robots.txt
+          echo "share tags absolute, image present, preview bots allowed"
+
       - name: Verify no secrets were baked into the build
         run: |
           set -euo pipefail

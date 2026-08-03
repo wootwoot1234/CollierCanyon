@@ -110,18 +110,32 @@
       "url": "https://phoduyenmai2.kwickmenu.com/"
     },
     {
-      "id": "tnt-pizza",
-      "name": "TNT Pizza",
+      "id": "tnt-downtown",
+      "name": "TNT Pizza (Downtown)",
       "category": "food",
       "section": "eat",
-      "address": "TNT Pizza, San Diego, CA",
+      "address": "550 14th St, Ste 116, San Diego, CA 92101",
       "lat": null,
       "lng": null,
       "source": "pending",
       "walkable": false,
-      "driveMinutes": null,
-      "note": "The Detroit, New York and tavern style are all so good. Eat it there while it is hot. It is so much better than getting it delivered. Both locations are worth the trip.",
-      "url": null
+      "driveMinutes": 15,
+      "note": "The Detroit, New York and tavern style are all so good. Eat it there while it is hot. It is so much better than getting it delivered.",
+      "url": "https://order.toasttab.com/online/tnt-pizza-550-14th-street-116"
+    },
+    {
+      "id": "tnt-chula-vista",
+      "name": "TNT Pizza (Chula Vista)",
+      "category": "food",
+      "section": "eat",
+      "address": "221 3rd Ave, Chula Vista, CA 91910",
+      "lat": null,
+      "lng": null,
+      "source": "pending",
+      "walkable": false,
+      "driveMinutes": 25,
+      "note": "The other location, on 3rd Ave at E St. Same menu, and the same advice: eat it there rather than having it delivered.",
+      "url": "https://www.toasttab.com/local/order/tnt-pizza-chula-vista"
     },
     {
       "id": "rockys-crown-pub",

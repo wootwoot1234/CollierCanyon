@@ -3,12 +3,22 @@ import '../styles/global.css';
 import '../styles/reservation.css';
 import '../styles/map.css';
 
+import { site } from '../data/site';
+
 interface Props {
   title: string;
   description: string;
 }
 
 const { title, description } = Astro.props;
+
+/**
+ * Link previews need absolute URLs — a scraper has no page to resolve a
+ * relative path against. These stay absolute while every asset reference is
+ * rewritten relative by scripts/relativize.mjs, which only touches href/src.
+ */
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL(site.shareImage, Astro.site).href;
 
 /**
  * Content-Security-Policy as a meta tag, because GitHub Pages cannot set
@@ -56,8 +66,38 @@ const CSP = [
     -->
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content={CSP} />
-    <meta name="theme-color" content="#e9ebe6" />
+    <meta name="theme-color" content="#fcfbf9" />
     <meta name="color-scheme" content="light" />
+
+    <!--
+      Link previews, for when a guest shares their link in a message.
+
+      These stay switched on despite the noindex above: they are different
+      audiences. noindex tells a search engine not to list the page; these tell
+      a messaging app what to draw in the bubble. robots.txt allows the preview
+      scrapers by name and nothing else.
+
+      The URL a guest shares carries their reservation token, but a scraper
+      only reads these static tags, so the preview shows the house rather than
+      their door code.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={site.shareTitle} />
+    <meta property="og:description" content={site.shareDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}. ${site.tagline}`} />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={site.shareTitle} />
+    <meta name="twitter:description" content={site.shareDescription} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={`${site.name}. ${site.tagline}`} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
